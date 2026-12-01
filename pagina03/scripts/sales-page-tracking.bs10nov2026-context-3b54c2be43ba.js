@@ -12,7 +12,7 @@
     source: pageId,
     pageType: "sales_page",
     launch: "BS10NOV2026",
-    endpoint: "https://nklqcamhkwqictdmictb.supabase.co/functions/v1/sales-page-collect",
+    endpoint: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect",
     currency: "BRL",
     value: 47,
     sessionMaxAgeMs: 21600000,

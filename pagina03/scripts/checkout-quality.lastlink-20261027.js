@@ -5,7 +5,7 @@
   if (!match || window.__RX_CHECKOUT_QUALITY_V1) return;
   window.__RX_CHECKOUT_QUALITY_V1 = true;
   const pageId = match[1].toLowerCase();
-  const endpoint = "https://nklqcamhkwqictdmictb.supabase.co/functions/v1/sales-page-collect";
+  const endpoint = "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect";
   const isUuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
   const inflight = new Set();
   let memory = {};

@@ -8,7 +8,7 @@
     pageType: "sales_page",
     source: "vsl01v4",
     launch: "BS24NOV2026",
-    endpoint: "https://nklqcamhkwqictdmictb.supabase.co/functions/v1/sales-page-collect",
+    endpoint: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect",
     sessionMaxAgeMs: 6 * 60 * 60 * 1000,
     queueMaxAgeMs: 24 * 60 * 60 * 1000,
     maxRetries: 2,

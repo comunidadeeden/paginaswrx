@@ -10,7 +10,7 @@ window.RX_CONFIG = {
   sessionMaxAgeMs: 21600000,
   correlateCheckout: true, // Acrescenta marcador opaco ao sck, sem dados pessoais.
   heartbeatSeconds: 120, // Somente com medição opcional autorizada.
-  webhookUrl: "https://nklqcamhkwqictdmictb.supabase.co/functions/v1/raiox03-collect",
+  webhookUrl: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect",
   gtmId: "",
   testMode: false, // Produção. Use ?rx_test=1 para homologar sem gravar leads reais.
   source: "quiz_raiox03",
@@ -34,7 +34,7 @@ if (new URLSearchParams(window.location.search).get("rx_test") === "1") window.R
   // RX4: mantém a API RX do site salvo; troca somente o contrato/transporte.
   const oldConfig=w.RX_CONFIG||{};
   const cfg=w.RX_CONFIG={...oldConfig,version:'raiox-direct-v4.4-direct10',pageBuild:'raiox03-lead-first-20261031',entryVariant:'lead_first_v1',flowVersion:'raiox03-direct10-v1',
-    webhookUrl:'https://nklqcamhkwqictdmictb.supabase.co/functions/v1/raiox03-collect',
+    webhookUrl:'https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect',
     source:'quiz_raiox03',launch:'raiox03_2026_10',resumeSession:oldConfig.resumeSession!==false,
     testMode:oldConfig.testMode===true||new URLSearchParams(w.location.search).get('rx_test')==='1',
     consentVersion:oldConfig.consentVersion||'rx03-2026-10-07',maxRetries:2,webhookTimeoutMs:18000};
@@ -1593,7 +1593,7 @@ try { performance.mark("rx03:runtime-ready"); } catch (_) {}
   if (!match || window.__RX_CHECKOUT_QUALITY_V1) return;
   window.__RX_CHECKOUT_QUALITY_V1 = true;
   const pageId = match[1].toLowerCase();
-  const endpoint = "https://nklqcamhkwqictdmictb.supabase.co/functions/v1/sales-page-collect";
+  const endpoint = "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect";
   const isUuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
   const inflight = new Set();
   let memory = {};
