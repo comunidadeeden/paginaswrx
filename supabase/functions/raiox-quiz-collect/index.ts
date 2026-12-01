@@ -6,7 +6,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_ORIGINS = (Deno.env.get("RAIOX_ALLOWED_ORIGINS") ??
-  "https://eventoraioxhumano.com,https://www.eventoraioxhumano.com,https://paginaswrx.vercel.app")
+  "https://pv.brunosimplicio.com.br,https://eventoraioxhumano.com,https://www.eventoraioxhumano.com,https://paginaswrx.vercel.app")
   .split(",").map((s) => s.trim()).filter(Boolean);
 // Prévias da Vercel do projeto paginaswrx (ex.: paginaswrx-git-main-xxx.vercel.app).
 const PREVIEW_ORIGIN = /^https:\/\/paginaswrx(-[a-z0-9-]+)?\.vercel\.app$/;
