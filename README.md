@@ -10,6 +10,7 @@ Cópia das páginas publicadas, baixadas em 19/11/2026.
 | `obrigado-workshop/` | https://eventoraioxhumano.com/obrigado-workshop/ |
 | `vsl01v4/` | https://eventoraioxhumano.com/vsl01v4/ (usa imagens e fontes de `vsl01v1/`) |
 | `pagina03/` | https://eventoraioxhumano.com/pagina03/ |
+| `paginabio/` | https://quiz.brunosimplicio.com.br/paginabio/ |
 | `raioxhumanobruno/` | https://raioxhumanobruno.com (só referência — veja abaixo) |
 
 A estrutura das pastas é a mesma do domínio `eventoraioxhumano.com`, então a raiz deste repositório
