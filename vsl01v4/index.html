@@ -13,7 +13,7 @@
  w.__RX26_SITE=true;
  const key='rx_sales_consent_v1',version='20261012',listeners=[];
  // Automatic measurement is a site setting, not a stored visitor consent action.
- const automaticTracking=/^(?:www\.)?eventoraioxhumano\.com$/i.test(w.location.hostname);
+ const automaticTracking=/^(?:(?:www\.)?eventoraioxhumano\.com|pv\.brunosimplicio\.com\.br)$/i.test(w.location.hostname);
  const testMode=new URLSearchParams(w.location.search).get('rx_test')==='1';
  let choice={analytics:automaticTracking&&!testMode,advertising:automaticTracking&&!testMode,decided:false};
  try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&old.version===version&&Date.now()-old.saved_at>=0&&Date.now()-old.saved_at<180*864e5)choice={analytics:old.choices.analytics===true,advertising:old.choices.advertising===true,decided:old.choices.decided===true};}catch(_){}

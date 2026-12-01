@@ -203,7 +203,7 @@
 function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
   let clientId = null, sessionId = null, requestedAt = 0, lastNotified = '', epoch = 0;
   const measurementId = 'G-D4Y6SYSD4H';
-  const enabledHost = /^(?:www\.)?eventoraioxhumano\.com$/.test(location.hostname);
+  const enabledHost = /^(?:(?:www\.)?eventoraioxhumano\.com|pv\.brunosimplicio\.com\.br)$/.test(location.hostname);
   const cidValid = v => typeof v === 'string' && /^\d{1,20}\.\d{1,20}$/.test(v);
   const sidValid = v => /^\d{1,15}$/.test(String(v || '')) && Number(v) > 0;
   function snapshot() {

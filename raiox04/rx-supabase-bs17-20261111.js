@@ -141,7 +141,7 @@ if (new URLSearchParams(window.location.search).get("rx_test") === "1") window.R
   }
 
   // Site configuration on the new domain; never records a visitor's consent action.
-  const automaticTracking=/^(?:www\.)?eventoraioxhumano\.com$/i.test(w.location.hostname);
+  const automaticTracking=/^(?:(?:www\.)?eventoraioxhumano\.com|pv\.brunosimplicio\.com\.br)$/i.test(w.location.hostname);
   let consent={analytics:automaticTracking&&!cfg.testMode,advertising:automaticTracking&&!cfg.testMode,marketing_contact:false,decided:false};
   try { const old=JSON.parse(localStorage.getItem('rx04_consent_v1')||'null'); if(old && old.version===cfg.consentVersion && Date.now()-old.saved_at<180*864e5) consent={...consent,...old.choices}; localStorage.removeItem('raiox04_lead'); } catch (_) {}
   const incoming=new URLSearchParams(w.location.search);
@@ -194,7 +194,7 @@ if (new URLSearchParams(window.location.search).get("rx_test") === "1") window.R
 function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
   let clientId = null, sessionId = null, requestedAt = 0, lastNotified = '', epoch = 0;
   const measurementId = 'G-D4Y6SYSD4H';
-  const enabledHost = /^(?:www\.)?eventoraioxhumano\.com$/.test(location.hostname);
+  const enabledHost = /^(?:(?:www\.)?eventoraioxhumano\.com|pv\.brunosimplicio\.com\.br)$/.test(location.hostname);
   const cidValid = v => typeof v === 'string' && /^\d{1,20}\.\d{1,20}$/.test(v);
   const sidValid = v => /^\d{1,15}$/.test(String(v || '')) && Number(v) > 0;
   function snapshot() {
