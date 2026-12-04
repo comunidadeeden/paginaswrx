@@ -1,15 +1,3 @@
 {
-  "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/grupoeventoraiox",
-      "destination": "https://sndflw.com/l/2qp1rNQuIx6hJj2UySRC",
-      "permanent": false
-    },
-    {
-      "source": "/grupoeventoraiox/",
-      "destination": "https://sndflw.com/l/2qp1rNQuIx6hJj2UySRC",
-      "permanent": false
-    }
-  ]
+  "trailingSlash": true
 }
