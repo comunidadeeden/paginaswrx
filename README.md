@@ -12,6 +12,7 @@ Cópia das páginas publicadas, baixadas em 19/11/2026.
 | `pagina03/` | https://eventoraioxhumano.com/pagina03/ |
 | `paginabio/` | https://quiz.brunosimplicio.com.br/paginabio/ |
 | `bio/` | https://quiz.brunosimplicio.com.br/bio/ |
+| `/grupoeventoraiox` (redirecionamento no vercel.json) | https://eventoraioxhumano.com/grupoeventoraiox → SendFlow → grupo do WhatsApp |
 | `raioxhumanobruno/` | https://raioxhumanobruno.com (só referência — veja abaixo) |
 
 A estrutura das pastas é a mesma do domínio `eventoraioxhumano.com`, então a raiz deste repositório
