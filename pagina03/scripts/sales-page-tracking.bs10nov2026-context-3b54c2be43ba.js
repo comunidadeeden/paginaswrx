@@ -100,6 +100,17 @@
 
   const params = new URLSearchParams(location.search);
   const attribution = {};
+  // sck oficial do rastreamento: sempre numero_numero. URL -> cookie "index" -> localStorage "index".
+  const pickSck = (v) => { const m = /^\s*(\d+_\d+)(?=$|[~|])/.exec(String(v || "")); return m ? m[1] : ""; };
+  const getCleanSck = () => {
+    const pick = pickSck;
+    let v = "";
+    try { v = pick(new URLSearchParams(location.search).get("sck")); } catch (_) {}
+    if (!v) { const c = document.cookie.split("; ").find((x) => x.startsWith("index=")); if (c) { try { v = pick(decodeURIComponent(c.slice(6))); } catch (_) {} } }
+    if (!v) { try { v = pick(localStorage.getItem("index")); } catch (_) {} }
+    return v;
+  };
+  const withCleanSck = () => { const a = { ...attribution }; const sck = getCleanSck(); if (sck) a.sck = sck; else delete a.sck; return a; };
   const validCampaignValue = value => typeof value === "string" && value.length > 0 && value.length <= 250 && !value.includes("@");
   const newCampaign = ["utm_source","utm_medium","utm_campaign","utm_id","fbclid","gclid","gbraid","wbraid","ttclid","msclkid"].some(key => params.has(key));
   if (!newCampaign && state.attribution) {
@@ -248,7 +259,7 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
     occurred_at: new Date().toISOString(),
     page_url: safeUrl(location.href),
     referrer: safeUrl(document.referrer),
-    attribution,
+    attribution: withCleanSck(),
     properties: {...properties, analytics_context: purchaseAnalytics()},
     test_mode: testMode,
   });
@@ -290,7 +301,6 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
     });
   };
 
-  const checkoutMarker = pageId + "_" + state.session_id.replace(/-/g, "");
   const trackedKeys = [
     "utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id",
     "utm_adset","utm_ad","fbclid","gclid","gbraid","wbraid","ttclid","msclkid",
@@ -338,6 +348,20 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
     return visible;
   };
 
+
+  // No clique, garante que o checkout leva o sck limpo (numero_numero), sem sufixo.
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    try {
+      const url = new URL(link.href, location.href);
+      if (!isCheckoutUrl(url.toString())) return;
+      const sck = getCleanSck() || pickSck(url.searchParams.get("sck"));
+      if (sck) url.searchParams.set("sck", sck); else url.searchParams.delete("sck");
+      link.href = url.toString();
+    } catch (_) {}
+  }, true);
+
   const prepareCheckoutLinks = () => {
     const links = checkoutLinks();
     links.forEach((link) => {
@@ -359,14 +383,9 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
           url.searchParams.set("utm_content", currentContent ? currentContent + "~" + pageMarker : pageMarker);
         }
 
-        const markerPattern = new RegExp("(?:^|~)" + pageId + "_[0-9a-f]{32}(?=~|$)", "gi");
-        const inboundSck = (attribution.sck || url.searchParams.get("sck") || "")
-          .replace(markerPattern, "")
-          .replace(/^~|~$/g, "");
-        const combined = inboundSck ? inboundSck + "~" + checkoutMarker : checkoutMarker;
-
-        if (combined.length <= 255) url.searchParams.set("sck", combined);
-        else if (inboundSck && inboundSck.length <= 255) url.searchParams.set("sck", inboundSck);
+        // sck vai exatamente como o rastreamento definiu (numero_numero), sem sufixo.
+        const sck = getCleanSck() || pickSck(url.searchParams.get("sck"));
+        if (sck) url.searchParams.set("sck", sck); else url.searchParams.delete("sck");
 
         link.href = url.toString();
       } catch (_) {}

@@ -53,15 +53,25 @@ Deno.serve(async (req) => {
   // Página de venda (só esses eventos têm page_id; os do quiz não têm).
   if (typeof p.page_id === "string") {
     const pageId = p.page_id.slice(0, 64);
+    const sid = UUID.test(String(p.session_id ?? "")) ? p.session_id : null;
+    // sck limpo (só "numero_numero"); qualquer sufixo antigo é descartado.
+    const sck = (/^\s*(\d+_\d+)(?=$|[~|])/.exec(String(p.sck ?? p.attribution?.sck ?? "")) ?? [])[1] ?? null;
+    if (p.attribution && typeof p.attribution === "object") {
+      if (sck) p.attribution.sck = sck; else delete p.attribution.sck;
+    }
     const { error } = await db.from("raiox_quiz_sales_events").upsert({
       event_id: p.event_id,
       page_id: pageId,
-      session_id: UUID.test(String(p.session_id ?? "")) ? p.session_id : null,
+      session_id: sid,
       event_name: typeof p.event_name === "string" ? p.event_name.slice(0, 64) : null,
       test_mode: testMode,
       payload: p,
     }, { onConflict: "event_id", ignoreDuplicates: true });
     if (error) { console.error("sales_insert", error.message); return json({ ok: false, code: "store_failed" }, 500, cors); }
+    if (sck && sid) {
+      const r = await db.rpc("raiox_quiz_link_sck", { p_sck: sck, p_session: sid, p_pagina: pageId, p_origem: "pagina_venda" });
+      if (r.error) console.error("link_sck", r.error.message);
+    }
     return json({ ok: true, stored: true, event_id: p.event_id, page_id: pageId, test_mode: testMode }, 200, cors);
   }
 

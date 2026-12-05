@@ -8,7 +8,7 @@ window.RX_CONFIG = {
   pageBuild: "2026-10-07-raiox03-bs13out-tracking-v1",
   resumeSession: true, // Mesma aba, até 6 horas; sem nome/email/telefone no armazenamento local.
   sessionMaxAgeMs: 21600000,
-  correlateCheckout: true, // Acrescenta marcador opaco ao sck, sem dados pessoais.
+  correlateCheckout: false, // O sck vai limpo (numero_numero); o vinculo com a sessao fica no Supabase.
     heartbeatSeconds: 120, // Somente com medição opcional autorizada.
   webhookUrl: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect",
   gtmId: "",
@@ -159,15 +159,25 @@ if (new URLSearchParams(window.location.search).get("rx_test") === "1") window.R
   });
   utmKeys.concat(clickKeys).forEach(k=>{const v=incoming.get(k);if(validCampaignValue(v))attribution[k]=v;});
   function storedAttribution(){
-    const a={};utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
+    const a={};utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});{const sck=getCleanSck();if(sck)a.sck=sck;else delete a.sck;}
     if(consent.advertising)clickKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
     return a;
   }
   function safeUrl(v) {try {const u=new URL(v,w.location.href); return /^(http:|https:)$/.test(u.protocol)?u.origin+u.pathname:'';}catch(_){return '';}}
   function cookie(name) {const match=d.cookie.split('; ').find(c=>c.startsWith(name+'='));return match?decodeURIComponent(match.slice(name.length+1)):null;}
+  function getCleanSck(){
+    // sck oficial do rastreamento: sempre numero_numero. URL -> cookie "index" -> localStorage "index".
+    const pick=v=>{const m=/^\s*(\d+_\d+)(?=$|[~|])/.exec(String(v||''));return m?m[1]:'';};
+    let v='';
+    try{v=pick(new URLSearchParams(w.location.search).get('sck'));}catch(_){}
+    if(!v)v=pick(cookie('index'));
+    if(!v)try{v=pick(w.localStorage.getItem('index'));}catch(_){}
+    return v;
+  }
   function currentAttribution() {
     const a={};
     utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
+    const sck=getCleanSck();if(sck)a.sck=sck;else delete a.sck;
     if(consent.advertising){
       clickKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
       a.fbp=cookie('_fbp');a.fbc=cookie('_fbc');
@@ -449,13 +459,9 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
     if(consent.analytics&&checkpoint?.leadSaved&&!d.hidden&&d.hasFocus()&&Date.now()-lastInteraction<90000)
       emit('rx_engaged_time',{...context,metric:'quiz_heartbeat',active_seconds:Math.floor(active/1000)});
   },Math.max(15,Number(cfg.heartbeatSeconds)||30)*1000);
-  function checkoutSck(existing){
-    const marker=(cfg.testMode?'rx03test_':'rx03_')+sessionId.replace(/-/g,'');
-    const source=String(existing||'').trim().replace(/(?:^|~)rx03(?:test)?_[0-9a-f]{32}(?=~|$)/gi,'').replace(/^~|~$/g,'');
-    // Existing sck is preserved without truncation, provided it fits. Otherwise leave it
-    // unchanged and use conservative email matching on the backend, not a guessed link.
-    if(source.length+marker.length+1>255)return source;
-    return source?source+'~'+marker:marker;
+  function checkoutSck(){
+    // Nao acrescenta nada ao sck: o vinculo com a sessao fica no Supabase.
+    return getCleanSck();
   }
 
   w.addEventListener('pagehide',()=>{
@@ -552,7 +558,7 @@ if(state.stepIndex===0&&state.completedSteps.length)quiz.querySelectorAll('[data
 RX.emit('quiz_step_view',{screen:'step',step_id:q.id,step_index:state.stepIndex+1,step_type:'question'});
 }
 function renderLead(){if(!quiz.querySelector('#lead-form'))throw Error('missing_prerendered_form');const form=quiz.querySelector('#lead-form');form.addEventListener('input',()=>RX.emit('rx_form_start',{screen:'lead'}),{once:true});form.addEventListener('submit',event=>{event.preventDefault();const button=form.querySelector('button[type="submit"]');if(button.disabled)return;const f=new FormData(form),email=String(f.get('email')||'').trim().toLowerCase(),phone=RX.normalizePhone(f.get('phone'));let error='';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)error='Informe um e-mail válido para continuar.';else if(!phone)error='Confira seu WhatsApp com DDD e código do país.';else if(String(f.get('company_website')||'').trim())error='Não foi possível validar o formulário. Atualize a página e tente novamente.';if(error){form.querySelector('#form-error').textContent=error;RX.emit('rx_form_error',{error_code:!phone?'invalid_phone':'invalid_form'});return;}button.disabled=true;lead={name:'',email,phone,marketing_contact:false};try{sessionStorage.setItem('rx03_checkout_prefill_'+RX.getSessionId(),JSON.stringify(lead));}catch(_){}state.screen='step';render();void flush();});RX.emit('rx_form_view',{screen:'lead'});}
-function checkout(){const u=new URL('https://pay.kiwify.com.br/d8hsofK');Object.entries(RX.getAttribution()).forEach(([k,v])=>u.searchParams.set(k,v));const c=u.searchParams.get('utm_content')||'';if(!c.split('~').includes('pg_raiox03'))u.searchParams.set('utm_content',c?c+'~pg_raiox03':'pg_raiox03');u.searchParams.set('src','quiz_raiox03');u.searchParams.set('sck',RX.checkoutSck(u.searchParams.get('sck')));let contact=lead;try{contact=contact||JSON.parse(sessionStorage.getItem('rx03_checkout_prefill_'+RX.getSessionId())||'null');}catch(_){}if(contact?.email)u.searchParams.set('email',contact.email);if(contact?.phone){let p=String(contact.phone).replace(/\D/g,'');if(p.length>11&&p.startsWith('55'))p=p.slice(2);if(p)u.searchParams.set('phone',p);}return u.toString();}
+function checkout(){const u=new URL('https://pay.kiwify.com.br/d8hsofK');Object.entries(RX.getAttribution()).forEach(([k,v])=>u.searchParams.set(k,v));const c=u.searchParams.get('utm_content')||'';if(!c.split('~').includes('pg_raiox03'))u.searchParams.set('utm_content',c?c+'~pg_raiox03':'pg_raiox03');u.searchParams.set('src','quiz_raiox03');{const sck=RX.checkoutSck()||(/^\s*(\d+_\d+)(?=$|[~|])/.exec(String(u.searchParams.get('sck')||''))||[])[1];if(sck)u.searchParams.set('sck',sck);else u.searchParams.delete('sck');}let contact=lead;try{contact=contact||JSON.parse(sessionStorage.getItem('rx03_checkout_prefill_'+RX.getSessionId())||'null');}catch(_){}if(contact?.email)u.searchParams.set('email',contact.email);if(contact?.phone){let p=String(contact.phone).replace(/\D/g,'');if(p.length>11&&p.startsWith('55'))p=p.slice(2);if(p)u.searchParams.set('phone',p);}return u.toString();}
 function resultView(){quiz.innerHTML=panel(`<div class="result-simple"><div class="result-copy-dynamic" id="personal-result"><h1 id="rx-result-title"></h1><h2 id="rx-result-subtitle"></h2></div><div class="video-frame" aria-label="Vídeo do Evento Raio-X Humano"><vturb-smartplayer id="vid-6abe93baef1e567f6a5759c7" style="display:block;width:100%"><div class="vturb-player-placeholder"></div></vturb-smartplayer></div><div class="result-fixed-cta" id="checkout-cta" hidden><h2>Último passo. Agora a escolha é sua.</h2><div class="lot-grid" aria-label="Lotes do evento"><div class="lot-card lot-card-current"><span class="lot-label">1º lote</span><strong>R$37</strong><small>Encerra em breve</small></div><div class="lot-card"><span class="lot-label">2º lote</span><strong>R$97</strong><small>Em breve</small></div><div class="lot-card"><span class="lot-label">3º lote</span><strong>R$197</strong><small>Em breve</small></div></div><a class="button button-primary" id="checkout-button" href="${esc(checkout())}" target="_blank" rel="noopener noreferrer">GARANTIR MINHA VAGA POR R$37</a></div></div>`);
 {const root=quiz.querySelector('#personal-result'),profile=path(),answers=ids.slice(1).map(id=>state.answerIndexes[id]);function shortResult(profile,a){
  const titles={

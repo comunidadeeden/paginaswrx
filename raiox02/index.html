@@ -2455,7 +2455,7 @@ window.RX_CONFIG = {
   pageBuild: "2026-09-29-raiox02-isolated",
   resumeSession: true, // Mesma aba, até 6 horas; sem nome/email/telefone no armazenamento local.
   sessionMaxAgeMs: 21600000,
-  correlateCheckout: true, // Acrescenta marcador opaco ao sck, sem dados pessoais.
+  correlateCheckout: false, // O sck vai limpo (numero_numero); o vinculo com a sessao fica no Supabase.
   heartbeatSeconds: 120, // Intervalo reduzido para aliviar gravações repetidas.
   webhookUrl: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect",
   gtmId: "",
@@ -2603,15 +2603,25 @@ if (new URLSearchParams(window.location.search).get("rx_test") === "1") window.R
   });
   utmKeys.concat(clickKeys).forEach(k=>{const v=incoming.get(k);if(validCampaignValue(v))attribution[k]=v;});
   function storedAttribution(){
-    const a={};utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
+    const a={};utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});{const sck=getCleanSck();if(sck)a.sck=sck;else delete a.sck;}
     if(consent.advertising)clickKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
     return a;
   }
   function safeUrl(v) {try {const u=new URL(v,w.location.href); return /^(http:|https:)$/.test(u.protocol)?u.origin+u.pathname:'';}catch(_){return '';}}
   function cookie(name) {const match=d.cookie.split('; ').find(c=>c.startsWith(name+'='));return match?decodeURIComponent(match.slice(name.length+1)):null;}
+  function getCleanSck(){
+    // sck oficial do rastreamento: sempre numero_numero. URL -> cookie "index" -> localStorage "index".
+    const pick=v=>{const m=/^\s*(\d+_\d+)(?=$|[~|])/.exec(String(v||''));return m?m[1]:'';};
+    let v='';
+    try{v=pick(new URLSearchParams(w.location.search).get('sck'));}catch(_){}
+    if(!v)v=pick(cookie('index'));
+    if(!v)try{v=pick(w.localStorage.getItem('index'));}catch(_){}
+    return v;
+  }
   function currentAttribution() {
     const a={};
     utmKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
+    const sck=getCleanSck();if(sck)a.sck=sck;else delete a.sck;
     if(consent.advertising){
       clickKeys.forEach(k=>{if(attribution[k])a[k]=attribution[k];});
       a.fbp=cookie('_fbp');a.fbc=cookie('_fbc');
@@ -2893,13 +2903,9 @@ function makePurchaseAnalyticsContext(readConsent, isTest, notifyReady) {
     if(consent.analytics&&checkpoint?.leadSaved&&!d.hidden&&d.hasFocus()&&Date.now()-lastInteraction<90000)
       emit('rx_engaged_time',{...context,metric:'quiz_heartbeat',active_seconds:Math.floor(active/1000)});
   },Math.max(15,Number(cfg.heartbeatSeconds)||30)*1000);
-  function checkoutSck(existing){
-    const marker=(cfg.testMode?'rx02test_':'rx02_')+sessionId.replace(/-/g,'');
-    const source=String(existing||'').trim().replace(/(?:^|~)rx02(?:test)?_[0-9a-f]{32}(?=~|$)/gi,'').replace(/^~|~$/g,'');
-    // Existing sck is preserved without truncation, provided it fits. Otherwise leave it
-    // unchanged and use conservative email matching on the backend, not a guessed link.
-    if(source.length+marker.length+1>255)return source;
-    return source?source+'~'+marker:marker;
+  function checkoutSck(){
+    // Nao acrescenta nada ao sck: o vinculo com a sessao fica no Supabase.
+    return getCleanSck();
   }
 
   w.addEventListener('pagehide',()=>{
@@ -3655,7 +3661,7 @@ function buildCheckoutUrl() {
   const currentContent = url.searchParams.get("utm_content") || "";
   if (!currentContent.split("~").filter(Boolean).includes(pageMarker)) url.searchParams.set("utm_content", currentContent ? currentContent + "~" + pageMarker : pageMarker);
   url.searchParams.set("src", RAIOX_CONFIG.source);
-  if(RX_CONFIG.correlateCheckout)url.searchParams.set("sck",RX.checkoutSck(url.searchParams.get("sck")));
+  {const sck=RX.checkoutSck()||(/^\s*(\d+_\d+)(?=$|[~|])/.exec(String(url.searchParams.get('sck')||''))||[])[1];if(sck)url.searchParams.set("sck",sck);else url.searchParams.delete("sck");}
 
   const lead = getCheckoutPrefill();
   if (lead) {
