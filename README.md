@@ -12,7 +12,7 @@ Cópia das páginas publicadas, baixadas em 19/11/2026.
 | `pagina03/` | https://eventoraioxhumano.com/pagina03/ |
 | `paginabio/` | https://quiz.brunosimplicio.com.br/paginabio/ |
 | `bio/` | https://quiz.brunosimplicio.com.br/bio/ |
-| `capt-aulao01/` | Captação da aula gratuita (feita no Claude); leads vão para raiox_quiz_sales_events |
+| `capt-aulao01/` | Captação da aula gratuita (feita no Claude); leads vão para a tabela aulao_gratuito_leads (função aulao-lead-collect) |
 | `/grupoeventoraiox` (middleware.js) | Link do grupo do WhatsApp: alterna entre 2 links do SendFlow a cada lançamento (terça 00h) |
 | `raioxhumanobruno/` | https://raioxhumanobruno.com (só referência — veja abaixo) |
 
