@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://axds.brunosimplicio.com.br/pqerlzlfg.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2gr=DgJRPTg%2FSEQkKysuOyMuVxFbXlRdVAEfWgQeDwIdFhgKFgATDxsKXwQJAVQOAA%3D%3D');</script><meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula Aberta Raio X Humano</title>
+<meta name="description" content="Aula ao vivo e gratuita com Bruno Simplício, segunda 07/12 às 20h: o que o rosto conta antes da pessoa falar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a das capas da Formação Raio X Humano: cinema, investigação, gabinete à luz de abajur. Sério e acolhedor.
+IDEA: o gabinete do analista: parede verde-petróleo manchada, abajur quente, folhas de papel envelhecido presas com tacha.
+PICTURE: a própria capa "Análise de Traumas no Rosto" como pôster do herói, com o letreiro no padrão das capas por cima.
+COLOUR and TYPE: parede #0f1c22, creme #efe2c4 nos títulos, azul-aço #8fb6d3 e latão #d9a54c de destaque; serifada pesada em caixa alta (Playfair) + DM Sans.
+LAYOUT: pôster à esquerda e formulário à direita; seções alternando parede e papel; letreiros com linhas laterais como nas capas.
+*/
+:root{color-scheme:dark;
+--wall:#0f1c22;--wall-2:#132630;--deep:#081015;--line:rgba(239,226,196,.14);
+--cream:#efe2c4;--cream-dim:#b8ad96;--body:#c9c1ae;
+--steel:#8fb6d3;--brass:#d9a54c;--brass-hi:#e8bb68;--brass-ink:#1d1406;
+--paper:#e4d3ae;--paper-edge:#b89c6c;--paper-ink:#3b2e1d;--paper-mute:#6b5a40;
+--type:"Special Elite","Courier New",monospace;
+--serif:"Playfair Display",Georgia,"Times New Roman",serif;
+--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem;-webkit-text-size-adjust:100%;background:var(--deep)}
+body{margin:0;background:var(--wall);color:var(--body);font:1.0625rem/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(217,165,76,.35);color:#fff}
+h1,h2,h3{margin:0;color:var(--cream);text-wrap:balance}
+p{margin:0}
+.w{max-width:1160px;margin:0 auto}
+.band{position:relative;padding:clamp(3.5rem,7vw,6.5rem) max(5vw,1rem)}
+.prose{max-width:62ch}
+
+/* parede manchada das capas */
+.wall{background:
+  radial-gradient(60% 50% at 12% 0%,rgba(232,170,80,.16),transparent 70%),
+  radial-gradient(50% 60% at 90% 30%,rgba(60,110,120,.18),transparent 70%),
+  radial-gradient(70% 60% at 50% 110%,rgba(0,0,0,.45),transparent 70%),
+  var(--wall)}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain>*{position:relative}
+
+/* letreiros no padrão das capas */
+.eyebrow{font-family:var(--serif);font-weight:600;font-size:.8125rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-dim)}
+.flank{display:flex;align-items:center;gap:.9rem;font-family:var(--serif);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.flank::before,.flank::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--steel))}
+.flank::after{background:linear-gradient(90deg,var(--steel),transparent)}
+.mega{font-family:var(--serif);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:.005em;color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45)}
+.sub{font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--steel)}
+.sign{font-family:var(--serif);font-weight:600;font-size:.8125rem;letter-spacing:.34em;text-transform:uppercase;color:var(--cream-dim)}
+h2.title{font-family:var(--serif);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1;letter-spacing:.01em}
+h2.title span{display:block;color:var(--steel);font-size:.62em;letter-spacing:.1em;margin-top:.35em}
+.head{margin-bottom:2.75rem}
+.head .eyebrow{margin-bottom:1rem}
+.head p{margin-top:1rem;font-size:1.125rem}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:10;background:rgba(8,16,21,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid transparent;transition:border-color 200ms ease}
+.bar.scrolled{border-bottom-color:var(--line)}
+.bar .w{display:flex;align-items:center;gap:1rem;padding:.7rem max(5vw,1rem);max-width:none}
+.brand{margin-right:auto;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:.875rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream)}
+.when{font-size:.875rem;color:var(--cream-dim);white-space:nowrap}
+.bar .btn{width:auto;min-height:40px;padding:.5rem 1rem;font-size:.9375rem;opacity:0;transform:scale(.97);pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.bar.show-cta .btn{opacity:1;transform:none;pointer-events:auto}
+
+/* botão latão */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:56px;padding:.9rem 1.25rem;border:0;border-radius:6px;background:linear-gradient(180deg,var(--brass-hi),var(--brass));color:var(--brass-ink);font-family:var(--sans);font-size:1.0625rem;font-weight:700;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform 160ms var(--ease-out),filter 150ms ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 28px -12px rgba(217,165,76,.7)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.06)}.btn:hover svg{transform:translateX(2px)}}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.btn .lbl{transition:filter 200ms ease,opacity 200ms ease}
+.btn.busy .lbl{filter:blur(2px);opacity:.6}
+
+/* herói */
+.hero .w{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:clamp(2rem,4.5vw,4rem);align-items:center}
+.poster{position:relative;margin:0;border-radius:4px;overflow:hidden;aspect-ratio:5/6;background:radial-gradient(70% 55% at 20% 10%,rgba(232,170,80,.18),transparent 70%),radial-gradient(80% 70% at 70% 60%,#1c3036,#0e1a1f 75%);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px rgba(0,0,0,.8)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(10,20,25,.85) 84%,#0b161b 100%);pointer-events:none;z-index:1}
+.bimg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:30% top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.board{position:absolute;left:4%;top:8%;width:48%;z-index:2}
+.stack{position:relative;display:grid;transform:rotate(-2.2deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.65))}
+.stack::before{content:"";position:absolute;top:-4px;left:50%;z-index:3;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d08a,#a8782c 60%,#5e3f12);box-shadow:0 3px 5px rgba(0,0,0,.55)}
+.pc{position:relative;grid-area:1/1;margin:0;padding:0;overflow:hidden;border-radius:2px;background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(120,86,40,.4) 100%),var(--paper);opacity:0;transform:scale(.97);filter:blur(4px);transition:opacity 340ms var(--ease-out),transform 340ms var(--ease-out),filter 340ms var(--ease-out)}
+.pc.on{opacity:1;transform:none;filter:none}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.pc figcaption{position:absolute;left:0;right:0;top:0;z-index:1;padding:1.2rem .8rem .5rem;text-align:center;color:var(--paper-ink);background:linear-gradient(180deg,rgba(228,211,174,.96) 55%,rgba(228,211,174,0))}
+.pc b{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(.95rem,1.9vw,1.3rem);letter-spacing:.03em;padding:0 .6rem .2rem;border-bottom:1.5px solid rgba(59,46,29,.7)}
+.pc span{position:absolute;right:.5rem;bottom:.45rem;z-index:1;background:rgba(228,211,174,.92);padding:0 .4rem;border-radius:2px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(.85rem,1.5vw,1.05rem);color:var(--paper-ink)}
+.say{margin-top:1rem;text-align:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1rem,1.9vw,1.3rem);color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.say span{display:inline-block;transition:opacity 200ms ease}
+.seg{position:absolute;left:50%;bottom:3.7rem;transform:translateX(-50%);z-index:3;display:flex;padding:4px;border-radius:8px;background:rgba(8,16,21,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button,.on-layer span{font-family:var(--sans);font-size:.875rem;font-weight:600;line-height:1;padding:.7rem .95rem;min-height:40px;border:0;border-radius:6px;background:none;color:var(--cream-dim);white-space:nowrap}
+.seg button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out)}
+.seg button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
+.seg button:active{transform:scale(.97)}
+.on-layer{position:absolute;inset:4px;display:flex;pointer-events:none;clip-path:inset(0 100% 0 0 round 6px);transition:clip-path 260ms var(--ease-out)}
+.on-layer span{display:inline-flex;align-items:center;background:linear-gradient(180deg,var(--brass-hi),var(--brass));color:var(--brass-ink);border-radius:0}
+.label{position:absolute;left:0;right:0;bottom:1.15rem;z-index:2;text-align:center;font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(.95rem,2vw,1.3rem);color:var(--steel)}
+.side .eyebrow{display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;color:var(--brass);letter-spacing:.24em}
+.side .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(217,165,76,.18);flex-shrink:0}
+.lede{font-size:1.1875rem;line-height:1.6;margin:0 0 1.75rem;max-width:52ch}
+.lede strong{color:var(--cream);font-weight:600}
+.quote-line{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.25rem;color:var(--cream);margin-bottom:1.25rem}
+.quote-line span{color:var(--cream-dim)}
+
+/* formulário */
+.form{position:relative;background:linear-gradient(180deg,rgba(19,38,48,.92),rgba(12,24,30,.96));border:1px solid var(--line);border-radius:8px;padding:1.4rem;max-width:30rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(239,226,196,.06)}
+.form-top{text-align:center;margin-bottom:1.1rem}
+.form-top .flank{font-size:.875rem;letter-spacing:.2em}
+.f{margin-bottom:.9rem}
+.f label{display:block;font-size:.875rem;font-weight:600;color:var(--cream);margin-bottom:.35rem}
+.f input{width:100%;font-family:var(--sans);font-size:1rem;padding:.8rem .9rem;min-height:48px;border-radius:6px;border:1px solid rgba(239,226,196,.18);background:rgba(8,16,21,.7);color:var(--cream);transition:border-color 150ms ease,box-shadow 150ms ease}
+.f input::placeholder{color:rgba(184,173,150,.55)}
+.f input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(217,165,76,.22)}
+.f input[aria-invalid=true]{border-color:#e07a5f}
+.err{font-size:.8125rem;color:#f0a08a;margin-top:.3rem;display:none}
+.f.bad .err{display:block}
+.fine{font-size:.8125rem;color:var(--cream-dim);margin-top:.8rem;line-height:1.5;text-align:center}
+.ok{display:none}
+.form.done .fields{display:none}
+.form.done .ok{display:block;opacity:1;transform:none;filter:none;transition:opacity 350ms var(--ease-out),transform 350ms var(--ease-out),filter 350ms var(--ease-out)}
+@starting-style{.form.done .ok{opacity:0;transform:scale(.97);filter:blur(4px)}}
+.ok h3{font-family:var(--serif);font-weight:800;font-size:1.6rem;line-height:1.15;margin-bottom:.5rem;overflow-wrap:anywhere}
+.ok h3 em{font-style:italic;color:var(--steel)}
+.ok ol{margin:.9rem 0 1.25rem;padding-left:1.2rem}
+.ok li+li{margin-top:.3rem}
+.check{width:44px;height:44px;border-radius:50%;background:rgba(217,165,76,.14);display:grid;place-items:center;margin-bottom:.9rem}
+.check svg{width:22px;height:22px;stroke:var(--brass);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:0;transition:stroke-dashoffset 450ms var(--ease-out) 120ms}
+@starting-style{.form.done .check svg{stroke-dashoffset:24}}
+.count{display:flex;gap:.4rem;margin-top:1.25rem;align-items:center;flex-wrap:wrap;color:var(--cream-dim);font-size:.875rem}
+.count .u{white-space:nowrap}
+.count b{color:var(--cream);font-family:var(--serif);font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums lining-nums;background:rgba(8,16,21,.6);border:1px solid var(--line);border-radius:4px;padding:.1rem .5rem;min-width:2.6em;text-align:center;display:inline-block}
+
+.hero .poster{order:2}.hero .side{order:1}
+/* papel envelhecido preso com tacha */
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:clamp(1.75rem,3vw,2.25rem) clamp(1rem,2.4vw,1.75rem);padding-top:1rem}
+.case{position:relative;color:var(--paper-ink);padding:1.9rem 1.4rem 1.5rem;border-radius:0 3px 3px 3px;background:
+  radial-gradient(130% 100% at 50% 35%,transparent 55%,rgba(110,78,34,.38) 100%),
+  radial-gradient(35% 25% at 85% 90%,rgba(130,92,44,.2),transparent 70%),
+  radial-gradient(25% 18% at 12% 20%,rgba(130,92,44,.14),transparent 70%),
+  #dcc79c;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 32px -18px rgba(0,0,0,.8),0 2px 4px rgba(0,0,0,.35)}
+.deck-wrap{max-width:34rem;margin:0 auto;padding-top:calc(1.6rem + 3*14px)}
+.deck{position:relative;display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck .case{grid-area:1/1;--y:calc(var(--pos)*-14px);--s:calc(1 - var(--pos)*.035);z-index:calc(10 - var(--pos));transform:translate(var(--dx,0px),var(--y)) rotate(var(--r,0deg)) scale(var(--s));transform-origin:50% 0;transition:transform 420ms var(--ease-out),filter 420ms var(--ease-out);filter:brightness(calc(1 - var(--pos)*.1));cursor:grab}
+.deck .case[data-pos="0"]{--r:-.6deg}
+.deck .case.dragging{transition:none;cursor:grabbing}
+.deck .case.leaving{z-index:20;transition:transform 260ms var(--ease-in-out);transform:translate(var(--out,115%),-10px) rotate(var(--outr,8deg)) scale(.98)}
+.deck .case:not([data-pos="0"]) > :not(.tab){visibility:hidden}
+.deck .case .tab{left:var(--tx,0)}
+.deck-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.4rem}
+.dbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(8,16,21,.55);color:var(--cream);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.dbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dbtn:active{transform:scale(.97)}
+.dbtn:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.dbtn:hover{background:rgba(217,165,76,.18)}}
+.dots{display:flex;gap:.5rem}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(239,226,196,.28);cursor:pointer;transition:background-color 200ms ease,transform 200ms var(--ease-out)}
+.dots button[aria-current="true"]{background:var(--brass);transform:scale(1.25)}
+.dots button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.deck .case,.deck .case.leaving{transition:none}}
+.case .tab{position:absolute;left:0;top:-1.45rem;height:1.5rem;padding:0 1rem;display:flex;align-items:center;border-radius:6px 6px 0 0;background:#d3bd8f;font-family:var(--type);font-size:.8125rem;letter-spacing:.06em;color:#5a4628;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.case .clip{position:absolute;right:1.1rem;top:-.9rem;width:22px;height:54px;stroke:#8d969c;fill:none;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.45))}
+.case .meta{font-family:var(--type);font-size:.8125rem;color:var(--paper-mute);margin-bottom:.35rem}
+.case h3{font-family:var(--serif);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.2rem;line-height:1.15;letter-spacing:.02em;color:var(--paper-ink);padding-bottom:.6rem;margin-bottom:.8rem;border-bottom:1.5px solid rgba(59,46,29,.55)}
+.case p{font-size:.9844rem;line-height:1.55;color:#4a3b26}
+.case .stamp{display:inline-block;margin-top:1.1rem;font-family:var(--type);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:#9b3324;border:2px solid #9b3324;border-radius:3px;padding:.15rem .5rem;transform:rotate(-4deg);opacity:.72;mix-blend-mode:multiply}
+/* raiz e fruto */
+.root{text-align:center}
+.root .mega{font-size:clamp(2.4rem,6vw,4.4rem)}
+.root .sub{font-size:clamp(1.4rem,3.4vw,2.4rem);margin-top:.3rem}
+.root .flank{max-width:34rem;margin:0 auto 1rem;font-size:.95rem}
+.root .prose{margin:2rem auto 0;font-size:1.125rem}
+.root .prose+.prose{margin-top:1rem}
+
+/* para quem */
+.who-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.wc{background:rgba(8,16,21,.45);border:1px solid var(--line);border-radius:6px;padding:1.6rem}
+.wc .k{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--brass);font-size:.9375rem;margin-bottom:.5rem}
+.wc h3{font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1.2;margin-bottom:.6rem}
+.wc p{font-size:1rem}
+
+/* quem conduz */
+.bruno .w{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.frame{position:relative;margin:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -28px rgba(0,0,0,.8)}
+.frame img{display:block;width:100%;height:auto}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,22,27,.85))}
+.frame figcaption{position:absolute;left:0;right:0;bottom:1rem;text-align:center;z-index:2}
+.bruno h2.title{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.facts span{font-size:.875rem;font-weight:600;color:var(--cream);border:1px solid rgba(217,165,76,.45);background:rgba(217,165,76,.08);border-radius:4px;padding:.35rem .75rem;white-space:nowrap}
+.bruno .prose+.prose{margin-top:.9rem}
+.bruno blockquote{margin:1.5rem 0 0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.35;color:var(--cream)}
+
+/* passos */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--steel);padding-top:1.25rem}
+.steps li::before{content:counter(s) "º passo";display:block;font-family:var(--serif);font-weight:800;font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);margin-bottom:.6rem}
+.steps h3{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.2}
+.steps p{margin-top:.45rem;font-size:1rem}
+
+/* faq */
+.faq{max-width:46rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--cream);padding:1.15rem 0;min-height:44px;list-style:none;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;flex-shrink:0;stroke:var(--brass);fill:none;stroke-width:2;transition:transform 200ms var(--ease-out)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:2px}
+.faq details p{padding:0 2rem 1.25rem 0;max-width:62ch}
+.faq details[open] p{animation:fade-in 250ms var(--ease-out)}
+
+/* final */
+.final{text-align:center}
+.final .flank{max-width:34rem;margin:0 auto .6rem;font-size:.95rem}
+.final .mega{font-size:clamp(2.6rem,6.4vw,4.8rem)}
+.final .sub{font-size:clamp(1.1rem,2.6vw,1.7rem);margin-top:.35rem}
+.final .btn{max-width:24rem;margin-top:2.25rem}
+.final .sign{display:block;margin-top:1.4rem}
+footer{background:var(--deep);border-top:1px solid var(--line);color:var(--cream-dim);font-size:.8125rem;line-height:1.55;padding:2rem max(5vw,1rem);text-align:center}
+footer p{max-width:62ch;margin:0 auto .5rem}
+footer a{color:var(--cream)}
+
+/* movimento (Emil): entrada única, imagem revelada de baixo para cima */
+@keyframes fade-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.bimg{animation:reveal 1100ms var(--ease-in-out) both}
+.board,.seg,.label{animation:rise 700ms var(--ease-out) 450ms both}
+.seg{animation-name:rise-x}
+@keyframes rise-x{from{opacity:0;transform:translate(-50%,10px)}}
+.side>*{animation:rise 600ms var(--ease-out) both}
+.side>:nth-child(2){animation-delay:60ms}.side>:nth-child(3){animation-delay:120ms}.side>:nth-child(4){animation-delay:180ms}.side>:nth-child(5){animation-delay:240ms}
+.js .rv{opacity:0;translate:0 12px;transition:opacity 550ms var(--ease-out),translate 550ms var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
+.js .rv.in{opacity:1;translate:0 0}
+
+@media(max-width:980px){.hero .w{grid-template-columns:minmax(0,1fr)}.poster{max-width:34rem;width:100%;margin:0 auto}.side{max-width:34rem;margin:0 auto;width:100%}.form{max-width:none}.bruno .w{grid-template-columns:minmax(0,1fr)}.frame{max-width:24rem}}
+@media(max-width:600px){body{font-size:1rem}.poster{aspect-ratio:4/5}.board{width:46%;left:3%;top:6%}.say{margin-top:.6rem}.seg button,.on-layer span{padding:.62rem .7rem;font-size:.8125rem}.seg{bottom:3.3rem}.when{display:none}.brand{font-size:.75rem;letter-spacing:.24em}.form{padding:1.1rem}.lede{font-size:1.0625rem}.eyebrow{letter-spacing:.22em}}
+@media(prefers-reduced-motion:reduce){
+ .bimg{animation:none}.board,.label,.side>*,.faq details[open] p{animation-name:fade-only}
+ .js .rv{translate:0 0}.seg{animation:none}.pc{transform:none;filter:none}.on-layer{transition:none}.btn:active{transform:none}.form.done .ok{transform:none;filter:none}
+ @keyframes fade-only{from{opacity:0}}}
+@media(prefers-reduced-transparency:reduce){.bar{background:var(--deep);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--line:rgba(239,226,196,.5);--body:#e6dfcd;--cream-dim:#d8cfba}}
+/* primeira dobra compacta: tudo visível sem rolar */
+@media(min-width:981px){
+ .hero{padding-top:clamp(.9rem,2.4vh,1.75rem)!important;padding-bottom:clamp(.9rem,2.4vh,1.75rem);min-height:calc(100svh - 58px);display:flex;align-items:center}
+ .hero .w{width:100%;grid-template-columns:minmax(25rem,33rem) minmax(0,1fr);justify-content:space-between;gap:clamp(1.5rem,3.5vw,3.5rem)}
+ .poster{width:100%;max-width:min(calc((100svh - 58px - 2.2rem) * 5 / 6 * .8),468px);height:auto;aspect-ratio:5/6;justify-self:center}
+ .side .eyebrow{margin-bottom:.55rem;font-size:.75rem}
+ .side .h1{font-size:clamp(1.75rem,3.9vh,2.35rem)!important;margin-bottom:.55rem!important}
+ .lede{font-size:1rem;line-height:1.5;margin-bottom:.9rem;max-width:56ch}
+ .form{padding:.9rem 1.1rem 1rem;max-width:32rem}
+ .form-top{margin-bottom:.5rem}
+ .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+ .f{margin-bottom:.55rem}.f label{font-size:.8125rem;margin-bottom:.2rem}
+ .f input{min-height:42px;padding:.5rem .8rem;font-size:.9375rem}
+ .form .btn{min-height:48px;padding:.65rem 1rem;margin-top:.15rem}
+ .fine{margin-top:.45rem;font-size:.75rem;line-height:1.4}
+ .count{margin-top:.6rem}
+ .say{margin-top:.7rem}
+}
+@media(min-width:981px) and (max-height:760px){.lede{font-size:.9375rem}.fine{display:none}.side .h1{font-size:clamp(1.6rem,3.6vh,2rem)!important}}
+@media(max-width:600px){
+ .hero{padding-top:1rem!important;padding-bottom:2rem}
+ .hero .w{gap:1.1rem}
+ .poster{aspect-ratio:1/1}.board{width:42%;top:5%}.say{display:none}.seg{bottom:2.7rem}.label{bottom:.8rem;font-size:.85rem}
+ .side .eyebrow{margin-bottom:.5rem;font-size:.6875rem}
+ .side .h1{font-size:1.6rem!important;margin-bottom:.5rem!important}
+ .lede{font-size:.9688rem;line-height:1.5;margin-bottom:1rem}
+}
+
+/* elementos da imagem acompanham o tamanho dela */
+.poster{container-type:inline-size}
+.seg{bottom:clamp(2.6rem,11cqw,3.7rem)}
+.seg button,.on-layer span{font-size:clamp(.72rem,2.9cqw,.875rem);padding:clamp(.5rem,2.2cqw,.7rem) clamp(.55rem,2.8cqw,.95rem);min-height:clamp(34px,7.5cqw,40px)}
+.label{font-size:clamp(.78rem,3.9cqw,1.3rem);bottom:clamp(.7rem,3.4cqw,1.15rem)}
+.say{font-size:clamp(.85rem,3.6cqw,1.3rem)}
+.pc b{font-size:clamp(.8rem,3.4cqw,1.3rem)}
+.pc span{font-size:clamp(.72rem,2.8cqw,1.05rem)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="rosto" viewBox="0 0 80 80"><path d="M40 8c-15 0-24 11-24 27 0 9 1.5 15 4 21 3 7 8.5 13.5 13 16.5 3 2 4.5 2.5 7 2.5s4-.5 7-2.5c4.5-3 10-9.5 13-16.5 2.5-6 4-12 4-21C64 19 55 8 40 8z"/><path d="M40 10v64" stroke-dasharray="2 3" opacity=".6"/><path d="M27 36c3-2 7-2 10 0M43 36c3-2 7-2 10 0"/><path d="M28 42c2.5-2 6.5-2 9 0-2.5 2-6.5 2-9 0zM43 42c2.5-2 6.5-2 9 0-2.5 2-6.5 2-9 0z"/><path d="M40 45v10c-1.5 1.5-4 2-5 1M40 55c1.5 1.5 4 2 5 1M34 63c4 2 8 2 12 0"/></symbol>
+</svg>
+
+<div class="bar" id="bar">
+  <div class="w">
+    <span class="brand">Bruno Simplício</span>
+    <span class="when">Aula gratuita · seg, 07/12 · 20h</span>
+    <a class="btn" href="#lead" tabindex="-1"><span class="lbl">Garantir vaga</span></a>
+  </div>
+</div>
+
+<header class="band hero wall grain" style="padding-top:clamp(1.75rem,4vw,3.5rem)">
+  <div class="w">
+    <figure class="poster" aria-label="Fichas de estudo do rosto: peso, ausência e manipulação">
+      <img class="bimg" src="bruno-apresentando.jpg" alt="Bruno Simplício apresentando as fichas" width="584" height="1045" fetchpriority="high">
+      <div class="board">
+        <div class="stack" id="stack">
+          <figure class="pc on"><img src="desenho-peso.jpg" alt="Desenho a lápis: Peso, com lupa na região abaixo do olho" width="880" height="1100"><figcaption><b>Peso</b></figcaption><span>01</span></figure>
+          <figure class="pc"><img src="desenho-ausencia.jpg" alt="Desenho a lápis: Ausência, com lupa no afundamento abaixo do olho" width="900" height="985" loading="lazy"><figcaption><b>Ausência</b></figcaption><span>02</span></figure>
+          <figure class="pc"><img src="desenho-manipulacao.jpg" alt="Desenho a lápis: Manipulação, com lupas no olho e no canto da boca" width="880" height="1100" loading="lazy"><figcaption><b>Manipulação</b></figcaption><span>03</span></figure>
+        </div>
+        <p class="say" aria-live="polite"><span id="say">Peso amassa.</span></p>
+      </div>
+      <div class="seg" id="seg" role="tablist" aria-label="Marcas no rosto">
+        <button type="button" role="tab" aria-selected="true">Peso</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Ausência</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Manipulação</button>
+        <div class="on-layer" id="onl" aria-hidden="true"><span>Peso</span><span>Ausência</span><span>Manipulação</span></div>
+      </div>
+      <p class="label">Aula gratuita e ao vivo</p>
+    </figure>
+
+    <div class="side">
+      <p class="eyebrow"><i></i>Segunda, 07/12 · 20h (Brasília)</p>
+      <h1 class="h1" style="font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08;margin-bottom:1.1rem">O rosto conta a história que a pessoa <em style="color:var(--steel)">ainda não contou.</em> Eu vou te ensinar a ler.</h1>
+      <p class="lede">Eu sou o <strong>Bruno Simplício</strong> e, numa noite ao vivo e gratuita, vou abrir o começo do meu método, o Raio X Humano: <strong>onde olhar, o que comparar</strong> e o que cada marca revela. Para você entender as pessoas de verdade e usar isso a seu favor, no amor, na família, no trabalho ou nos negócios.</p>
+
+      <form class="form" id="lead" novalidate>
+        <div class="fields">
+          <div class="form-top"><p class="flank">Garanta sua vaga</p></div>
+          <div class="f"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="given-name" placeholder="Seu primeiro nome" maxlength="80" required aria-describedby="e-nome"><div class="err" id="e-nome">Escreva seu nome.</div></div>
+          <div class="row"><div class="f"><label for="email">Seu melhor e-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="voce@email.com" maxlength="120" required aria-describedby="e-email"><div class="err" id="e-email">Confira o e-mail, parece que falta algo.</div></div>
+          <div class="f"><label for="whats">WhatsApp com DDD</label><input id="whats" name="whats" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 91234-5678" required aria-describedby="e-whats"><div class="err" id="e-whats">Coloque o número com DDD, só números.</div></div></div>
+          <button class="btn" type="submit" id="go"><span class="lbl">Quero minha vaga gratuita</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
+          <p class="fine">Ao se inscrever, você aceita receber os avisos da aula por e-mail e WhatsApp. Sem spam, e você sai quando quiser.</p>
+        </div>
+        <div class="ok" role="status" aria-live="polite">
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Sua vaga está garantida<em id="okname"></em>.</h3>
+          <p>Falta só um passo, e ele é o mais importante:</p>
+          <ol><li>Entre no grupo da aula no WhatsApp. O link da live chega por lá.</li><li>Salve a data: segunda, 07/12, às 20h.</li><li>Chegue no horário. É ao vivo, e eu te espero lá.</li></ol>
+          <a class="btn" id="grupo" href="#LINK-DO-GRUPO-WHATSAPP"><span class="lbl">Entrar no grupo do WhatsApp</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+        </div>
+      </form>
+
+      <p class="count" id="count"><span>Começa em</span><span class="u"><b id="cd">0</b> d</span><span class="u"><b id="ch">00</b> h</span><span class="u"><b id="cm">00</b> min</span><span class="u"><b id="cs">00</b> s</span></p>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="background:var(--wall-2)">
+  <div class="w">
+    <div class="head">
+      <p class="eyebrow">O que você leva</p>
+      <h2 class="title">O que eu vou te mostrar<span>nessa noite</span></h2>
+      <p class="prose">Não é olhar para alguém e "sentir alguma coisa". É saber onde olhar e o que comparar. É isso que eu vou te mostrar, ao vivo.</p>
+    </div>
+    <div class="deck-wrap">
+      <div class="deck" id="learn" aria-roledescription="carrossel" aria-label="Os 4 casos da aula"></div>
+      <div class="deck-nav">
+        <button type="button" class="dbtn" id="dprev" aria-label="Pasta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="dbtn" id="dnext" aria-label="Próxima pasta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band root wall grain">
+  <div class="w">
+    <p class="flank">O princípio do método</p>
+    <p class="mega">Trauma é a raiz.</p>
+    <p class="sub">Sintoma é o fruto.</p>
+    <p class="prose">Muita gente passa anos cuidando do fruto: a dor que volta sempre na mesma época, a ansiedade que ninguém explica, o padrão que se repete no casamento e com os filhos.</p>
+    <p class="prose">Na aula, eu vou te mostrar como o corpo e o rosto apontam para essa raiz. É conteúdo educacional: complementa, e nunca substitui, o acompanhamento médico.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--wall-2)">
+  <div class="w">
+    <div class="head">
+      <p class="eyebrow">Para quem é</p>
+      <h2 class="title">Essa aula é para você<span>se quer entender pessoas</span></h2>
+      <p class="prose">Você não precisa ser terapeuta nem ter formação nenhuma. Só precisa querer entender pessoas de verdade e usar isso a seu favor.</p>
+    </div>
+    <div class="who-cards" id="forwho"></div>
+  </div>
+</section>
+
+<section class="band bruno wall grain">
+  <div class="w">
+    <figure class="frame"><img src="bruno-escritorio.jpg" alt="Bruno Simplício no escritório, à luz de um abajur" width="720" height="763" loading="lazy" decoding="async"><figcaption class="sign">Bruno Simplício</figcaption></figure>
+    <div>
+      <p class="eyebrow" style="margin-bottom:1rem">Quem sou eu</p>
+      <h2 class="title">Bruno<span>Simplício</span></h2>
+      <div class="facts"><span style="font-variant-numeric:tabular-nums">+9.000 atendimentos</span><span>Criador do método Raio X Humano</span></div>
+      <p class="prose">Sou psicanalista, analista comportamental e corporal, especialista em leitura de pessoas e rastreio de traumas, com formação em microexpressões faciais. Já são mais de 9.000 atendimentos.</p>
+      <p class="prose">Criei a teoria das 4 Funções Ocultas do Sintoma e o Protocolo de Dessignificação, que hoje são usados por terapeutas no Brasil e fora dele. E agora quero abrir um pouco disso para você.</p>
+      <blockquote>"Quero que o meu teto seja o chão de vocês."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--wall-2)">
+  <div class="w">
+    <div class="head">
+      <p class="eyebrow">Como participar</p>
+      <h2 class="title">Três passos<span>até a aula</span></h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Faça sua inscrição</h3><p>Nome, e-mail e WhatsApp. Leva menos de um minuto.</p></li>
+      <li><h3>Entre no grupo</h3><p>O link da aula e os lembretes chegam pelo grupo do WhatsApp.</p></li>
+      <li><h3>Esteja ao vivo</h3><p>Segunda, 07/12, às 20h. Separe caderno e caneta, que o resto é comigo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band wall grain">
+  <div class="w faq">
+    <div class="head"><p class="eyebrow">Dúvidas</p><h2 class="title">Perguntas<span>frequentes</span></h2></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band final" style="background:var(--wall-2)">
+  <div class="w">
+    <p class="flank">Segunda · 07/12 · 20h</p>
+    <p class="mega">Te espero lá</p>
+    <p class="sub">Aula gratuita e ao vivo</p>
+    <p class="prose" style="margin:1.25rem auto 0">Uma noite para você começar a enxergar o que as pessoas não contam.</p>
+    <a class="btn" href="#lead"><span class="lbl">Quero minha vaga gratuita</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+    <span class="sign">Bruno Simplício</span>
+  </div>
+</section>
+
+<footer>
+  <p>O conteúdo tem caráter educacional e terapêutico complementar e não substitui diagnóstico ou tratamento médico.</p>
+  <p>Seus dados são usados só para os avisos desta aula e conteúdos do Raio X Humano.</p>
+  <p>© 2026 Raio X Humano · Bruno Simplício</p>
+</footer>
+
+<script>
+{
+// ===== CONFIGURAR ANTES DE SUBIR =====
+const WEBHOOK_URL = 'https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/raiox-quiz-collect'; // grava em raiox_quiz_sales_events (page_id capt-aulao01)
+const GRUPO_URL = '#LINK-DO-GRUPO-WHATSAPP';
+const EVENTO = new Date('2026-12-07T20:00:00-03:00');
+// =====================================
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// cards de arquivo de investigação
+const clip = '<svg class="clip" viewBox="0 0 22 54" aria-hidden="true"><path d="M15 14V40a5 5 0 0 1-10 0V9a3.5 3.5 0 0 1 7 0v28a1.5 1.5 0 0 1-3 0V14"/></svg>';
+const sheet = ([stamp,t,d],i) => `<div class="case"><span class="tab">Caso 0${i+1}</span>${clip}<p class="meta">Arquivo · Raio X Humano</p><h3>${t}</h3><p>${d}</p><span class="stamp">${stamp}</span></div>`;
+$('learn').innerHTML = [
+  ['Em análise','A origem do trauma','De onde vêm as feridas que a gente carrega e por que elas se repetem. Trauma é a raiz, sintoma é o fruto.'],
+  ['Observar','Traumas no rosto','Lado paterno, lado materno e as marcas de peso, ausência e manipulação: onde olhar e o que comparar.'],
+  ['Investigar','Os Traços de Caráter','Os traços que explicam por que cada pessoa pensa, sente e reage do jeito que reage. Você vai começar a reconhecer cada um nas pessoas à sua volta.'],
+  ['Ao vivo','Leituras ao vivo','Vou ler rostos reais na sua frente e explicar cada passo do que estou enxergando.']
+].map(sheet).join('');
+(() => {
+  const deck = $('learn'), cards = [...deck.children], n = cards.length, dots = $('dots');
+  let cur = 0, busy = false;
+  cards.forEach((c,i) => { c.style.setProperty('--tx', (i*(100/n)*0.72)+'%'); c.setAttribute('role','group'); c.setAttribute('aria-label',`Caso ${i+1} de ${n}`); });
+  dots.innerHTML = cards.map((_,i) => `<button type="button" aria-label="Ver caso ${i+1}"></button>`).join('');
+  const db = [...dots.children];
+  const paint = () => cards.forEach((c,i) => {
+    const pos = (i - cur + n) % n;
+    c.dataset.pos = pos; c.style.setProperty('--pos', pos);
+    c.setAttribute('aria-hidden', pos ? 'true' : 'false');
+    db[i].setAttribute('aria-current', i===cur ? 'true' : 'false');
+  });
+  const go = (to, dir) => {
+    to = (to + n) % n; if (to === cur || busy) return;
+    const front = cards[cur];
+    if (reduce) { cur = to; paint(); return; }
+    busy = true;
+    front.style.setProperty('--out', dir < 0 ? '-115%' : '115%');
+    front.style.setProperty('--outr', dir < 0 ? '-8deg' : '8deg');
+    front.classList.add('leaving');
+    setTimeout(() => { front.classList.remove('leaving'); front.style.removeProperty('--dx'); cur = to; paint(); busy = false; }, 260);
+  };
+  $('dnext').onclick = () => go(cur+1, 1);
+  $('dprev').onclick = () => go(cur-1, -1);
+  db.forEach((b,i) => b.onclick = () => go(i, i > cur ? 1 : -1));
+  deck.tabIndex = 0;
+  deck.addEventListener('keydown', e => { if (e.key==='ArrowRight') go(cur+1,1); if (e.key==='ArrowLeft') go(cur-1,-1); });
+  let sx = null, dx = 0, t0 = 0;
+  deck.addEventListener('pointerdown', e => { if (busy) return; sx = e.clientX; dx = 0; t0 = performance.now(); cards[cur].classList.add('dragging'); deck.setPointerCapture(e.pointerId); });
+  deck.addEventListener('pointermove', e => { if (sx === null) return; dx = e.clientX - sx; cards[cur].style.setProperty('--dx', dx + 'px'); cards[cur].style.setProperty('--r', (dx/40 - .6) + 'deg'); });
+  const end = () => {
+    if (sx === null) return; sx = null;
+    const c = cards[cur]; c.classList.remove('dragging'); c.style.removeProperty('--r');
+    const v = Math.abs(dx) / (performance.now() - t0);
+    if (Math.abs(dx) > 70 || v > .11 && Math.abs(dx) > 20) { go(cur + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1); }
+    else if (Math.abs(dx) < 5) { c.style.removeProperty('--dx'); go(cur+1, 1); }
+    else c.style.removeProperty('--dx');
+  };
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  paint();
+})();
+
+$('forwho').innerHTML = [
+  ['Nos relacionamentos','Entender quem está do seu lado','Perceber padrões antes de se machucar, entender o outro e escolher melhor com quem você se envolve.'],
+  ['Na família','Entender os seus','Seus filhos, seus pais e a sua própria história. Entender de onde vem cada reação e parar de repetir o que doeu.'],
+  ['No trabalho e nos negócios','Ler clientes, sócios e equipe','Saber como cada pessoa decide e se comunicar do jeito certo com cada uma.'],
+  ['Em você','Entender a si mesmo','Por que você sente, reage e escolhe do jeito que escolhe. A primeira pessoa que você vai ler é você.']
+].map(([k,t,d]) => `<div class="wc"><p class="k">${k}</p><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+$('faq').innerHTML = [
+  ['A aula é gratuita mesmo?','Sim. Você só precisa se inscrever e entrar no grupo para receber o link.'],
+  ['Preciso ser terapeuta?','Não. Eu preparei essa aula para qualquer pessoa que quer entender gente: no amor, na família, no trabalho. Se você já atende pessoas, melhor ainda.'],
+  ['Vai ficar gravado?','Não. É ao vivo, comigo. Por isso reserva o horário desde já.'],
+  ['Onde vai ser?','Ao vivo no YouTube. O link chega pelo grupo do WhatsApp e por e-mail no dia.'],
+  ['Isso substitui tratamento médico?','Não. O meu método trabalha a dimensão emocional e complementa o acompanhamento médico, sem substituí-lo.']
+].map(([q,a])=>`<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
+
+// barra: borda ao rolar e CTA só quando o formulário já passou
+const bar = $('bar'), barCta = bar.querySelector('.btn');
+addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 4), {passive:true});
+const ctaIO = new IntersectionObserver(([e]) => {
+  const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+  bar.classList.toggle('show-cta', on); barCta.tabIndex = on ? 0 : -1;
+});
+ctaIO.observe($('lead'));
+
+// revelar ao rolar, uma vez só
+document.documentElement.classList.add('js');
+const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }), {rootMargin:'0px 0px -60px 0px'});
+const rvAdd = els => els.forEach((el,i) => { el.classList.add('rv'); el.style.setProperty('--i', Math.min(i,4)); rvIO.observe(el); });
+document.querySelectorAll('.band:not(.hero) .head').forEach(el => rvAdd([el]));
+rvAdd([document.querySelector('.deck-wrap')]);
+document.querySelectorAll('.who-cards, .steps, .bruno .w, .root .w, .final .w').forEach(box => rvAdd([...box.children]));
+rvAdd([...document.querySelectorAll('.faq details')]);
+
+// primeira dobra: fichas que trocam (crossfade com blur) + controle segmentado recortado
+const seg = $('seg'), onl = $('onl'), tabs = [...seg.querySelectorAll('button')], sheetsImg = [...$('stack').querySelectorAll('.pc')];
+const lines = ['Peso amassa.','Ausência afunda.','Manipulação estica.'];
+let cur = 0;
+const place = () => { const t = tabs[cur], l = t.offsetLeft - 4, rr = onl.clientWidth - (l + t.offsetWidth); onl.style.clipPath = `inset(0 ${Math.max(0,rr)}px 0 ${Math.max(0,l)}px round 6px)`; };
+const show = (i, focus) => {
+  cur = i;
+  tabs.forEach((t,j) => { t.setAttribute('aria-selected', j===i); t.tabIndex = j===i ? 0 : -1; });
+  sheetsImg.forEach((im,j) => im.classList.toggle('on', j===i));
+  $('say').textContent = lines[i];
+  place(); if (focus) tabs[i].focus();
+};
+const segRO = new ResizeObserver(place); segRO.observe(onl);
+if (document.fonts) document.fonts.ready.then(place);
+let auto = null, seen = false, touched = false;
+const halt = () => { clearInterval(auto); auto = null; };
+const stop = () => { touched = true; halt(); };
+const start = () => { if (reduce || touched || auto || document.hidden || !seen) return; auto = setInterval(() => show((cur+1)%3), 3200); };
+tabs.forEach((t,i) => {
+  t.addEventListener('pointerdown', () => { stop(); show(i); });
+  t.addEventListener('click', () => { stop(); show(i); });
+  t.addEventListener('keydown', e => { const d = e.key==='ArrowRight' ? 1 : e.key==='ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); stop(); show((i+d+3)%3, true); } });
+});
+const posterIO = new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? start() : halt(); }, {threshold:.4});
+posterIO.observe(seg.closest('.poster'));
+document.addEventListener('visibilitychange', () => document.hidden ? halt() : start());
+show(0);
+
+// contagem
+const pad = n => String(n).padStart(2,'0');
+let tm = 0;
+const tick = () => {
+  const s = Math.max(0, Math.floor((EVENTO - Date.now())/1000));
+  if (!s) { $('count').innerHTML = '<span>A aula já começou. O link está no grupo do WhatsApp.</span>'; clearInterval(tm); return; }
+  $('cd').textContent = Math.floor(s/86400); $('ch').textContent = pad(Math.floor(s%86400/3600));
+  $('cm').textContent = pad(Math.floor(s%3600/60)); $('cs').textContent = pad(s%60);
+};
+tm = setInterval(tick, 1000); tick();
+
+// formulário: validação inline no blur, e no envio
+const f = $('lead'), w = $('whats');
+const digits = () => { const d = w.value.replace(/\D/g,''); return d.length > 11 && d.startsWith('55') ? d.slice(2) : d; };
+w.addEventListener('input', () => {
+  let d = w.value.replace(/\D/g,''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0,11);
+  w.value = d.length>6 ? `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}` : d.length>2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+});
+const rules = {
+  nome: () => f.nome.value.trim().replace(/\s+/g,' ').length >= 2,
+  email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()),
+  whats: () => /^\d{10,11}$/.test(digits())
+};
+const check = (id, force) => {
+  const el = $(id), good = rules[id](), box = el.closest('.f');
+  if (!force && !el.value.trim()) { box.classList.remove('bad'); el.removeAttribute('aria-invalid'); return good; }
+  box.classList.toggle('bad', !good); el.setAttribute('aria-invalid', !good); return good;
+};
+Object.keys(rules).forEach(id => {
+  $(id).addEventListener('blur', () => check(id));
+  $(id).addEventListener('input', () => { if ($(id).closest('.f').classList.contains('bad')) check(id); });
+});
+if (/^https?:/.test(GRUPO_URL)) $('grupo').href = GRUPO_URL; else $('grupo').style.display = 'none';
+let sending = false;
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
+  const bad = Object.keys(rules).filter(id => !check(id, true));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  sending = true; const go = $('go'); go.classList.add('busy'); go.querySelector('.lbl').textContent = 'Enviando…';
+  const nome = f.nome.value.trim().replace(/\s+/g,' '), email = f.email.value.trim();
+  if (WEBHOOK_URL) {
+    const qs = new URLSearchParams(location.search), utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v.slice(0,300); });
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
+    try { await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,keepalive:true,body:JSON.stringify({event_id:crypto.randomUUID(),page_id:'capt-aulao01',event_name:'lead_submit',test_mode:qs.get('rx_test')==='1',nome,email,whats:'55'+digits(),origem:'aula-gratuita-0712',page_url:location.origin+location.pathname,attribution:utm,occurred_at:new Date().toISOString()})}); } catch(_) {}
+    clearTimeout(to);
+    (window.dataLayer = window.dataLayer || []).push({event:'lead_aula_gratuita', page_id:'capt-aulao01'});
+  }
+  $('okname').textContent = ', ' + nome.split(' ')[0];
+  f.classList.add('done');
+  if (f.getBoundingClientRect().top < 64) f.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
+});
+}
+</script>
+</body>
+</html>
