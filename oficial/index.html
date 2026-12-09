@@ -42,6 +42,12 @@ input:focus{outline:2px solid var(--blue);border-color:transparent}
 button{background:var(--blue);color:#fff;border:0;border-radius:12px;font:800 15px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 18px;cursor:pointer}
 button:hover{filter:brightness(1.1)}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.sug{margin-top:10px}
+.sug p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.sug button{display:flex;width:100%;justify-content:space-between;gap:10px;background:#060e26;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:14.5px;padding:10px 12px;margin-bottom:6px;text-align:left}
+.sug button b{color:#fff}
+.sug button span{color:var(--muted);font-weight:500}
+.sug button:hover{border-color:var(--blue);filter:none}
 .res{display:none;margin-top:14px;border-radius:12px;padding:14px 16px;font-size:15px}
 .res.show{display:block}
 .res strong{display:block;font-size:17px;margin-bottom:4px}
@@ -83,18 +89,20 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
     <form id="f" autocomplete="off">
       <label for="tel">Cole o número que falou com você</label>
       <div class="row">
-        <input id="tel" inputmode="tel" placeholder="(43) 99999-9999" aria-describedby="h">
+        <input id="tel" inputmode="tel" maxlength="20" placeholder="(43) 99999-9999" aria-describedby="h" aria-controls="sug">
         <button type="submit">Verificar</button>
       </div>
       <p class="hint" id="h">Pode colar de qualquer jeito: com +55, espaço, traço ou parênteses.</p>
+      <div class="sug" id="sug" aria-live="polite"></div>
     </form>
     <div class="res" id="res" role="status" aria-live="polite"></div>
   </section>
 
   <section class="box pay">
     <h2>Regra de pagamento</h2>
-    <p><b>Nunca pedimos Pix para conta de pessoa física.</b> Todo pagamento é feito somente pelo link oficial <code>pay.kiwify.com.br</code>.</p>
+    <p><b>Nunca pedimos Pix para conta de pessoa física (CPF).</b> Recebemos só pelas plataformas de pagamento (<code>Kiwify</code>, <code>Hubla</code>, <code>TMB</code>, <code>Hotmart</code>) ou por Pix/transferência no CNPJ da empresa.</p>
     <ul>
+      <li>Se o Pix cair no nome de uma pessoa, é golpe.</li>
       <li>Ninguém da equipe pede senha ou código que chegou por SMS.</li>
       <li>Não cobramos "taxa de liberação", "multa" ou "reserva de vaga" por Pix.</li>
       <li>Na dúvida, não pague. Fale com o suporte oficial abaixo.</li>
@@ -179,22 +187,63 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
   }
   var NAO = "Não pague nada e não envie dados. Se quiser, avise o suporte pelo botão no fim da página.";
 
+  var tel = document.getElementById("tel"), sug = document.getElementById("sug");
+
+  // Enquanto digita: só aceita caracteres de telefone, no máximo o tamanho de um celular
+  // (11 sem código do país, 13 com +55) e mostra os números oficiais que começam com o que já foi digitado.
+  tel.addEventListener("input", function(){
+    var v = tel.value.replace(/[^\d+\s()\-.]/g, ""), n = 0, out = "";
+    var todos = v.replace(/\D/g, ""), max = /^55/.test(todos) ? 13 : /^0/.test(todos) ? 12 : 11;
+    for (var i = 0; i < v.length; i++) { if (/\d/.test(v[i])) { if (n >= max) continue; n++; } out += v[i]; }
+    if (out !== tel.value) tel.value = out;
+    var d = out.replace(/\D/g, "");
+    res.className = "res";
+    sug.innerHTML = "";
+    var r = normalizar(out);
+    var completo = /^55/.test(d) ? d.length === 13 : /^0/.test(d) ? d.length === 12 : d.length === 11;
+    if (r.n && completo) { verificar(); return; }
+    if (d.length < 3) return;
+    var lista = NUMEROS.filter(function(x){
+      var sem9 = x.n.slice(0,2) + x.n.slice(3);
+      return [x.n, "55" + x.n, "0" + x.n, sem9, "55" + sem9].some(function(c){ return c.indexOf(d) === 0; });
+    }).slice(0, 4);
+    if (lista.length) {
+      sug.innerHTML = "<p>Números oficiais que começam assim:</p>" + lista.map(function(x){
+        return '<button type="button" data-n="' + x.n + '"><b>' + fmt(x.n) + "</b><span>" + esc(x.setor) + "</span></button>";
+      }).join("");
+    } else if (d.length >= 4) {
+      sug.innerHTML = "<p>Nenhum número oficial começa assim.</p>";
+    }
+  });
+  sug.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-n]");
+    if (!b) return;
+    tel.value = fmt(b.getAttribute("data-n"));
+    sug.innerHTML = "";
+    verificar();
+  });
+
   document.getElementById("f").addEventListener("submit", function(e){
     e.preventDefault();
-    var r = normalizar(document.getElementById("tel").value);
+    sug.innerHTML = "";
+    verificar();
+  });
+
+  function verificar(){
+    var r = normalizar(tel.value);
     if (r.erro === "vazio") return mostrar("warn", "Digite um número", "Cole o número do WhatsApp que entrou em contato com você.");
     if (r.estrangeiro) return mostrar("bad", "❌ Este número NÃO é nosso", "É um número de fora do Brasil. Todos os nossos números são do Paraná (DDD 43 ou 44). " + NAO);
     if (r.erro) return mostrar("warn", "Número incompleto", "Confira se colou o número inteiro, com o DDD.");
     var achado = NUMEROS.filter(function(x){ return x.n === r.n; })[0];
     if (achado && achado.ativo !== false)
-      return mostrar("ok", "✅ Número oficial", fmt(achado.n) + " · " + esc(achado.setor) + ". Mesmo assim, só pague pelo link pay.kiwify.com.br.");
+      return mostrar("ok", "✅ Número oficial", fmt(achado.n) + " · " + esc(achado.setor) + ".");
     if (achado)
       return mostrar("bad", "❌ Número desativado", fmt(achado.n) + " já foi nosso e não é mais usado. Se alguém falou com você por ele, é golpe. " + NAO);
     var parecido = NUMEROS.filter(function(x){ return distancia(x.n, r.n) <= 2 || x.n.slice(-4) === r.n.slice(-4); })[0];
     if (parecido)
       return mostrar("bad", "❌ Cuidado: número PARECIDO com o nosso", fmt(r.n) + " não é nosso. Ele imita o " + fmt(parecido.n) + ", truque comum de golpista. " + NAO);
     mostrar("bad", "❌ Este número NÃO é nosso", fmt(r.n) + " não faz parte da equipe do Bruno Simplício. " + NAO);
-  });
+  }
 })();
 </script>
 </body>
