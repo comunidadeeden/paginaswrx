@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aula Aberta Raio X Humano</title>
-<meta name="description" content="Aula ao vivo e gratuita com Bruno Simplício, segunda 07/12 às 20h: o que o rosto conta antes da pessoa falar.">
+<meta name="description" content="Aula ao vivo e gratuita com Bruno Simplício, segunda 14/12 às 20h: o que o rosto conta antes da pessoa falar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Special+Elite&display=swap" rel="stylesheet">
@@ -294,7 +294,7 @@ footer a{color:var(--cream)}
 <div class="bar" id="bar">
   <div class="w">
     <span class="brand">Bruno Simplício</span>
-    <span class="when">Aula gratuita · seg, 07/12 · 20h</span>
+    <span class="when">Aula gratuita · seg, 14/12 · 20h</span>
     <a class="btn" href="#lead" tabindex="-1"><span class="lbl">Garantir vaga</span></a>
   </div>
 </div>
@@ -321,7 +321,7 @@ footer a{color:var(--cream)}
     </figure>
 
     <div class="side">
-      <p class="eyebrow"><i></i>Segunda, 07/12 · 20h (Brasília)</p>
+      <p class="eyebrow"><i></i>Segunda, 14/12 · 20h (Brasília)</p>
       <h1 class="h1" style="font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08;margin-bottom:1.1rem">O rosto conta a história que a pessoa <em style="color:var(--steel)">ainda não contou.</em> Eu vou te ensinar a ler.</h1>
       <p class="lede">Eu sou o <strong>Bruno Simplício</strong> e, numa noite ao vivo e gratuita, vou abrir o começo do meu método, o Raio X Humano: <strong>onde olhar, o que comparar</strong> e o que cada marca revela. Para você entender as pessoas de verdade e usar isso a seu favor, no amor, na família, no trabalho ou nos negócios.</p>
 
@@ -338,7 +338,7 @@ footer a{color:var(--cream)}
           <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>Sua vaga está garantida<em id="okname"></em>.</h3>
           <p>Falta só um passo, e ele é o mais importante:</p>
-          <ol><li>Entre no grupo da aula no WhatsApp. O link da live chega por lá.</li><li>Salve a data: segunda, 07/12, às 20h.</li><li>Chegue no horário. É ao vivo, e eu te espero lá.</li></ol>
+          <ol><li>Entre no grupo da aula no WhatsApp. O link da live chega por lá.</li><li>Salve a data: segunda, 14/12, às 20h.</li><li>Chegue no horário. É ao vivo, e eu te espero lá.</li></ol>
           <a class="btn" id="grupo" href="https://sndflw.com/i/Ge0u1UBtclZw28giCQAv" rel="noopener"><span class="lbl">Entrar no grupo do WhatsApp</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
         </div>
       </form>
@@ -410,7 +410,7 @@ footer a{color:var(--cream)}
     <ol class="steps">
       <li><h3>Faça sua inscrição</h3><p>Nome, e-mail e WhatsApp. Leva menos de um minuto.</p></li>
       <li><h3>Entre no grupo</h3><p>O link da aula e os lembretes chegam pelo grupo do WhatsApp.</p></li>
-      <li><h3>Esteja ao vivo</h3><p>Segunda, 07/12, às 20h. Separe caderno e caneta, que o resto é comigo.</p></li>
+      <li><h3>Esteja ao vivo</h3><p>Segunda, 14/12, às 20h. Separe caderno e caneta, que o resto é comigo.</p></li>
     </ol>
   </div>
 </section>
@@ -424,7 +424,7 @@ footer a{color:var(--cream)}
 
 <section class="band final" style="background:var(--wall-2)">
   <div class="w">
-    <p class="flank">Segunda · 07/12 · 20h</p>
+    <p class="flank">Segunda · 14/12 · 20h</p>
     <p class="mega">Te espero lá</p>
     <p class="sub">Aula gratuita e ao vivo</p>
     <p class="prose" style="margin:1.25rem auto 0">Uma noite para você começar a enxergar o que as pessoas não contam.</p>
@@ -444,7 +444,7 @@ footer a{color:var(--cream)}
 // ===== CONFIGURAR ANTES DE SUBIR =====
 const WEBHOOK_URL = 'https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/aulao-lead-collect'; // grava na tabela aulao_gratuito_leads
 const GRUPO_URL = 'https://sndflw.com/i/Ge0u1UBtclZw28giCQAv';
-const EVENTO = new Date('2026-12-07T20:00:00-03:00');
+const EVENTO = new Date('2026-12-14T20:00:00-03:00');
 // =====================================
 
 const $ = id => document.getElementById(id);
@@ -608,7 +608,7 @@ f.addEventListener('submit', async e => {
     const qs = new URLSearchParams(location.search), utm = {};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v.slice(0,300); });
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
-    try { await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,keepalive:true,body:JSON.stringify({event_id:crypto.randomUUID(),page_id:'capt-aulao01',event_name:'lead_submit',test_mode:qs.get('rx_test')==='1',nome,email,whats:'55'+digits(),origem:'aula-gratuita-0712',page_url:location.origin+location.pathname,attribution:utm,occurred_at:new Date().toISOString()})}); } catch(_) {}
+    try { await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,keepalive:true,body:JSON.stringify({event_id:crypto.randomUUID(),page_id:'capt-aulao01',event_name:'lead_submit',test_mode:qs.get('rx_test')==='1',nome,email,whats:'55'+digits(),origem:'aula-gratuita-1412',page_url:location.origin+location.pathname,attribution:utm,occurred_at:new Date().toISOString()})}); } catch(_) {}
     clearTimeout(to);
     (window.dataLayer = window.dataLayer || []).push({event:'lead_aula_gratuita', page_id:'capt-aulao01'});
   }
