@@ -524,7 +524,7 @@ const RAIOX_CONFIG = {
   checkoutUrl: "https://pay.kiwify.com.br/d8hsofK",
   leadWebhookUrl: window.RX_CONFIG.webhookUrl,
   source: "quiz_raiox03",
-  workshopDateText: "Terça e quarta, às 20h · ao vivo",
+  workshopDateText: "Segunda e terça, às 20h · ao vivo",
   priceText: "R$37",
   ctaDelaySeconds: 60
 };
