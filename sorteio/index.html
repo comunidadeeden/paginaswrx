@@ -13,9 +13,8 @@
 const CONFIG = {
   // Link do grupo do WhatsApp para onde o botão "Pegar meu ingresso" leva:
   LINK_GRUPO: "https://sndflw.com/i/BQEqImcsVcRcAXWgvpJI",
-  // (Opcional) URL de webhook que recebe os cadastros (Zapier, Make, n8n, Google Apps Script...).
-  // Recebe um POST com nome, email, telefone, data e origem. Deixe "" para não enviar.
-  WEBHOOK_URL: "",
+  // Recebe os cadastros e grava na tabela aulao_gratuito_leads (pagina = "sorteio", aula = "sorteio-natal").
+  WEBHOOK_URL: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/aulao-lead-collect",
   // Texto da data do evento mostrado no ingresso:
   DATA_EVENTO: "21 e 22 de dez",
 };
@@ -328,6 +327,20 @@ tel.addEventListener("input", () => {
 
 /* ---------- cadastro ---------- */
 let lead = null;
+// Envia o cadastro sem travar a tela; se a rede falhar, tenta de novo (o event_id evita duplicar).
+async function salvarLead(l){
+  const qs = new URLSearchParams(location.search), utm = {};
+  for(const k of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"]) if(qs.get(k)) utm[k] = qs.get(k);
+  const body = JSON.stringify({event_id:crypto.randomUUID(),page_id:"sorteio",event_name:"lead_submit",test_mode:qs.get("rx_test")==="1",
+    nome:l.nome,email:l.email,whats:"55"+l.telefone,origem:l.origem,page_url:location.origin+location.pathname,attribution:utm,occurred_at:l.data});
+  for(const espera of [0,2000,5000,10000]){
+    if(espera) await new Promise(r => setTimeout(r, espera));
+    try{
+      const res = await fetch(CONFIG.WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body});
+      if(res.ok || (res.status>=400 && res.status<500)) return;
+    }catch{}
+  }
+}
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
   const nome = $("#nome").value.trim(), email = $("#email").value.trim(), fone = tel.value.replace(/\D/g,"");
@@ -338,7 +351,7 @@ $("#form").addEventListener("submit", e => {
   lead = { nome, email, telefone: fone, data: new Date().toISOString(), origem: "sorteio-natal" };
   try{ const all = JSON.parse(localStorage.getItem("sorteio_natal_leads")||"[]"); all.push(lead); localStorage.setItem("sorteio_natal_leads", JSON.stringify(all)); }catch{}
   if(CONFIG.WEBHOOK_URL){
-    fetch(CONFIG.WEBHOOK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(lead)}).catch(()=>{});
+    salvarLead(lead);
   }
   const first = nome.split(/\s+/)[0];
   $("#rTitle").textContent = `${first}, sua vez de girar!`;
