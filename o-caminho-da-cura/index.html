@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://axds.brunosimplicio.com.br/pqerlzlfg.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2gr=DgJRPTg%2FSEQkKysuOyMuVxFbXlRdVAEfWgQeDwIdFhgKFgATDxsKXwQJAVQOAA%3D%3D');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O Caminho da Cura</title>
@@ -313,6 +314,7 @@ form.addEventListener('submit', async e => {
   if (CONFIG.WEBHOOK_URL) {
     try { const res = await fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(lead) }); if (!res.ok) throw new Error(res.status); }
     catch (_) { sending = false; $('go').textContent = 'Quero participar'; $('eEnvio').classList.add('on'); return; }
+    (window.dataLayer = window.dataLayer || []).push({ event: 'lead_caminho_da_cura', page_id: 'o-caminho-da-cura' });
   } else $('previa').hidden = false;
   $('fTit').textContent = `Inscrição recebida, ${nome.split(' ')[0]}`;
   $('okTxt').textContent = CONFIG.LINK_GRUPO ? 'Falta um passo: entre no grupo. É por lá que saem os avisos e o acesso ao encontro.' : 'Os avisos e o acesso ao encontro vão chegar pelo seu WhatsApp e e-mail.';
