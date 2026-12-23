@@ -15,6 +15,7 @@ Cópia das páginas publicadas, baixadas em 19/11/2026.
 | `capt-aulao01/` | Captação da aula gratuita (feita no Claude); leads vão para a tabela aulao_gratuito_leads (função aulao-lead-collect) |
 | `oficial/` | Canais oficiais: consulta se um WhatsApp é da equipe (anti-golpe). Para mudar números, edite a lista NUMEROS no fim do arquivo |
 | `sorteio/` | Sorteio de Natal do Workshop (roleta). Leads vão para a tabela aulao_gratuito_leads com pagina = sorteio. Link do grupo e data ficam no CONFIG, no topo do arquivo |
+| `o-caminho-da-cura/` | Captura do encontro O Caminho da Cura. Leads vão para aulao_gratuito_leads com pagina = o-caminho-da-cura. Data e link do grupo ficam no CONFIG, no topo do arquivo |
 | `/grupoeventoraiox` (middleware.js) | Link do grupo do WhatsApp: alterna entre 2 links do SendFlow a cada lançamento (terça 00h) |
 | `raioxhumanobruno/` | https://raioxhumanobruno.com (só referência — veja abaixo) |
 

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Caminho da Cura</title>
+<meta name="claude:search" content="Página de captura do evento O Caminho da Cura, com Bruno Simplício. A pessoa lê sobre o encontro e se inscreve com nome, e-mail e WhatsApp. Visual de sala de investigação: parede azul-petróleo, luminária, mural com fio vermelho, papéis presos com tacha e pastas de arquivo. Landing page, página de inscrição.">
+<meta name="description" content="O que existe por trás do adoecimento humano? Um encontro com Bruno Simplício.">
+<meta property="og:title" content="O Caminho da Cura">
+<meta property="og:description" content="O que existe por trás do adoecimento humano? Um encontro com Bruno Simplício.">
+
+<script>
+/* ================= PREENCHA AQUI ANTES DE PUBLICAR ================= */
+const CONFIG = {
+  DATA_EVENTO: "Hoje, 23/12, às 19h30 (horário de Brasília)",      // ex.: "Quinta, 15 de janeiro, às 20h". Vazio: a página diz que a data será avisada.
+  WEBHOOK_URL: "https://qdbqeypuytzcdyczyepu.supabase.co/functions/v1/aulao-lead-collect",      // endereço que recebe os inscritos. Vazio: ninguém é cadastrado e a página avisa que é prévia.
+  LINK_GRUPO: "https://sndflw.com/i/Z62ZqwpVJbiYx6RvdMLm",       // link do grupo de WhatsApp. Vazio: o botão do grupo não aparece.
+  LINK_PRIVACIDADE: "", // link da política de privacidade. Vazio: o link não aparece.
+  ORIGEM: "o-caminho-da-cura",
+};
+/* =================================================================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --deep:#060e13;--wall:#0d1c23;--cream:#efe2c4;--body:#cfc6b1;--dim:#b8ad96;
+  --brass:#d9a54c;--brass-hi:#f0c878;--paper:#e6d6b0;--paper-ink:#33271a;--paper-mute:#66553b;
+  --red:#a3281c;--fio:#b5291f;
+  --serif:"Playfair Display",Georgia,serif;--type:"Special Elite","Courier New",monospace;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--body);font:400 18px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);color:var(--cream);text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1200px;margin:0 auto;padding-inline:var(--gut);position:relative}
+.wall{position:relative;background:
+  radial-gradient(50% 60% at 10% 0%,rgba(232,170,80,.17),transparent 70%),
+  radial-gradient(60% 70% at 88% 40%,rgba(38,104,116,.26),transparent 70%),
+  linear-gradient(var(--deep),var(--wall) 18%,var(--wall) 82%,var(--deep))}
+.wall::before,.topo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{font:400 16px/1.3 var(--type);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+h2.tt{font-weight:900;font-size:clamp(34px,4.6vw,60px);line-height:1.04;margin-top:14px}
+h2.tt em{color:var(--brass-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 34px;border:0;border-radius:6px;background:linear-gradient(#f0c878,#d9a54c);color:#1d1406;font:700 19px/1.15 var(--sans);text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 10px 30px rgba(217,165,76,.22);transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--brass-hi);outline-offset:3px}
+.tacha{position:absolute;width:20px;height:20px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#ffe2a0,#d9a54c 45%,#7a5515);box-shadow:0 5px 6px rgba(0,0,0,.5)}
+.carimbo{display:inline-block;font:400 16px/1 var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:2.5px solid var(--red);border-radius:4px;padding:7px 10px 4px;transform:rotate(-5deg);opacity:.85}
+.papel{position:relative;color:var(--paper-ink);background:
+  radial-gradient(ellipse at 85% 95%,rgba(120,80,30,.26),transparent 55%),
+  radial-gradient(ellipse at 5% 5%,rgba(120,80,30,.16),transparent 40%),
+  linear-gradient(#ece0c2,#dccaa2);box-shadow:0 20px 40px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4)}
+
+/* abertura */
+.topo{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 0 0,rgba(217,150,60,.12),transparent 70%),linear-gradient(#07151a,#08171c 75%,var(--deep))}
+/* tudo cabe na primeira tela: os tamanhos seguem a altura da janela (svh) */
+.topo .in{max-width:1720px;padding-inline:max(3.4vw,20px);min-height:100svh;padding-block:clamp(14px,2.6svh,32px);display:grid;grid-template:"t m" auto "f m" auto/clamp(376px,27vw,470px) minmax(0,1fr);column-gap:clamp(28px,3.4vw,72px);align-content:center}
+.tit{grid-area:t;align-self:end;position:relative;z-index:2}
+.insc{grid-area:f;align-self:start;position:relative;z-index:2;margin-top:clamp(12px,2.4svh,26px)}
+.mur{grid-area:m;position:relative;align-self:center;justify-self:end;width:min(100%,calc((100svh - 48px)*1.0837),1040px);aspect-ratio:880/812}
+.mur img{position:absolute;max-width:none;width:142.5%;left:-40%;top:-11.8%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 98%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 20%,#000 98%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.topo .eyebrow{font-size:clamp(13px,1.9svh,16px)}
+h1{margin:clamp(6px,1.4svh,16px) 0 0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
+h1{white-space:nowrap}
+h1 span{display:table;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .l1{font-style:italic;font-weight:800;font-size:clamp(40px,min(8svh,4.5vw),74px);line-height:1;padding:0 .08em .16em .06em;margin-left:-.06em;background-image:linear-gradient(170deg,#ffe3a3 10%,#e8b650 50%,#b97a22 95%)}
+h1 .l2{font-weight:900;font-size:clamp(40px,min(8svh,4.5vw),74px);line-height:1;margin-top:-.12em;padding-bottom:.16em;background-image:linear-gradient(175deg,#fff6df 15%,#efe0bb 50%,#cdb27c 88%);white-space:nowrap}
+.per{max-width:21em;font-size:clamp(16px,2.4svh,22px);line-height:1.4;color:var(--cream);margin-top:clamp(2px,.8svh,8px);text-shadow:0 1px 3px #050c10,0 0 14px #050c10}
+.ficha label{white-space:nowrap}
+.per b{font-weight:700}
+
+/* ficha de inscrição */
+.ficha{padding:clamp(14px,2.5svh,26px) clamp(18px,2vw,28px) clamp(12px,2.1svh,22px);border:1px solid rgba(239,226,196,.16);border-radius:10px;background:rgba(6,16,21,.86);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.ficha h2{font-weight:800;font-size:clamp(20px,2.9svh,26px);line-height:1.15}
+.quando{font-weight:700;font-size:clamp(16px,2.1svh,19px);line-height:1.4;color:var(--brass-hi);margin-top:4px}
+form{margin-top:clamp(8px,1.6svh,16px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6svh,14px) 14px}
+form .btn{min-height:clamp(46px,6.6svh,58px);padding-block:8px}
+.f.w,form .btn,form .fim{grid-column:1/-1}
+label{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(--cream);margin-bottom:4px}
+input{width:100%;height:clamp(42px,5.8svh,50px);padding:0 14px;border:1px solid rgba(239,226,196,.28);border-radius:6px;background:#050c10;color:var(--cream);font:400 17px/1 var(--sans)}
+input::placeholder{color:transparent}
+input:focus{outline:2px solid var(--brass);outline-offset:0;border-color:transparent}
+input[aria-invalid=true]{border-color:#f08a70}
+input:-webkit-autofill{-webkit-text-fill-color:var(--cream);box-shadow:inset 0 0 0 60px #050c10;caret-color:var(--cream)}
+.err{display:none;color:#f59c84;font-size:15px;margin-top:4px}
+[aria-invalid=true]~.err,.err.on{display:block}
+.fim{font-size:13px;line-height:1.4;color:var(--dim)}
+.ok{display:none;margin-top:12px;outline:0}.ok .btn{margin-top:18px;width:100%}
+.feito form,.feito .quando{display:none}.feito .ok{display:block}
+.previa{margin-top:16px;padding:12px 14px;border:1px dashed #f08a70;border-radius:6px;color:#f59c84;font-size:15px}
+[hidden]{display:none!important}
+
+/* mural de perguntas */
+.mural{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:56px;align-items:start}
+.mural svg.fio{position:absolute;left:0;top:0;width:100%;height:120px;overflow:visible;z-index:2;pointer-events:none;fill:none;stroke:var(--fio);stroke-width:2.5;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.mural .papel{padding:56px 28px 34px;min-height:250px}
+.mural .papel h2{color:var(--paper-ink);font-weight:800;font-size:clamp(27px,2.5vw,34px);line-height:1.16}
+.mural .papel:nth-of-type(1){transform:rotate(-2deg);margin-top:14px}
+.mural .papel:nth-of-type(2){transform:rotate(1.2deg);margin-top:46px}
+.mural .papel:nth-of-type(3){transform:rotate(-.8deg);margin-top:4px}
+.mural .tacha{top:14px;left:calc(50% - 10px)}
+.risco{background:linear-gradient(transparent 88%,var(--red) 88%,var(--red) 95%,transparent 95%)}
+.ate{margin:72px auto 0;max-width:23em;text-align:center;font:italic 700 clamp(25px,2.9vw,38px)/1.32 var(--serif);color:var(--cream);text-wrap:balance}
+
+/* bruno */
+.fala{position:relative;overflow:hidden;background:#07121b}
+.fala img{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;height:100%;width:56%;object-fit:cover;object-position:30% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+.fala .in{padding-block:clamp(80px,9vw,136px)}
+.fala .t{width:min(580px,50%)}
+.fala blockquote{margin:18px 0 0;font:800 clamp(28px,3.1vw,42px)/1.2 var(--serif);color:var(--cream);text-wrap:pretty}
+.fala .t>p:not(.eyebrow){margin-top:26px;font-size:20px;color:var(--body)}
+
+/* pastas */
+.pastas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px;margin-top:72px}
+.pasta{position:relative;padding:18px;border-radius:0 8px 8px 8px;background:linear-gradient(#cfa961,#a97f3c);box-shadow:0 22px 40px rgba(0,0,0,.5);display:flex}
+.aba{position:absolute;left:0;bottom:calc(100% - 1px);padding:9px 20px 5px;border-radius:8px 14px 0 0;background:#cfa961;color:#3b2a10;font:400 16px/1.2 var(--type);letter-spacing:.06em}
+.folha{position:relative;flex:1;padding:26px 24px 24px;background:linear-gradient(#f1e7cd,#e4d5b0);color:var(--paper-ink);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.folha h3{color:var(--paper-ink);font-weight:800;font-size:25px;line-height:1.15;padding-right:26px}
+.folha p{margin-top:10px;font-size:17px;line-height:1.5}
+.folha .carimbo{margin-top:16px}
+.clip{position:absolute;right:18px;top:-24px;width:20px;height:52px;fill:none;stroke:#aeb4b8;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 2px 1px rgba(0,0,0,.4))}
+.aviso{margin-top:48px;font-size:16px;line-height:1.55;color:var(--dim);max-width:52em}
+
+/* colapso */
+.caso .papel{max-width:940px;margin:auto;padding:clamp(56px,7vw,84px) clamp(26px,6vw,84px) clamp(44px,5vw,64px);transform:rotate(-.7deg)}
+.caso .tacha:nth-of-type(1){left:26px;top:20px}.caso .tacha:nth-of-type(2){right:26px;top:20px}
+.caso .p1{font:400 19px/1.45 var(--type);color:var(--paper-mute)}
+.caso h2{color:var(--paper-ink);font-weight:900;font-size:clamp(30px,4.2vw,54px);line-height:1.14;margin-top:18px}
+.caso .carimbo{margin-top:32px;font-size:19px}
+
+/* fecho */
+.fecho{position:relative;background:linear-gradient(var(--deep),rgba(6,14,19,.72) 30%,rgba(6,14,19,.8) 70%,var(--deep)),url(img/sala.jpg) center/cover;text-align:center}
+.fecho .in{max-width:900px;padding-block:clamp(88px,11vw,160px)}
+.fecho p{font-size:20px;color:var(--cream);text-wrap:balance}
+.fecho p+p{margin-top:30px;font:italic 700 24px/1.4 var(--serif);color:var(--brass-hi)}
+.fecho h2{font-weight:900;font-size:clamp(33px,4.7vw,60px);line-height:1.1;margin-top:14px}
+.fecho .btn{margin-top:38px}
+footer{font-size:15px;line-height:1.55;color:var(--dim)}
+footer .in{padding-block:32px 44px;display:grid;gap:8px}
+a{color:inherit}
+
+@media(max-width:900px){
+  .topo .in{grid-template:"m" auto "t" auto "f" auto/minmax(0,1fr);padding-block:0 12px;padding-inline:var(--gut);align-content:start}
+  .mur{justify-self:stretch;width:auto;aspect-ratio:auto;margin-inline:calc(-1*var(--gut));height:clamp(64px,calc(100svh - 412px),52svh)}
+  .mur img{position:static;width:100%;height:100%;object-fit:cover;object-position:50% 46%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+  .topo .eyebrow{display:none}
+  h1{margin-top:2px}
+  h1 span{display:inline-block}h1 .l1,h1 .l2{font-size:clamp(28px,9.2vw,70px);margin-top:0;padding-bottom:.18em}h1 .l2{margin-left:-.12em}
+  .per{max-width:none;font-size:clamp(15px,4.1vw,18px);line-height:1.35;margin-top:0}
+  .insc{margin-top:10px}
+  .ficha{padding:0;border:0;background:none;box-shadow:none}
+  .ficha:not(.feito) h2,.ficha label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .quando{margin:0}
+  form{margin-top:8px;gap:8px 10px}
+  input{height:46px}form .btn{min-height:50px}
+  .fim{font-size:12.5px;line-height:1.35}
+  input::placeholder{color:#a39c89}
+  .mural{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto;gap:34px}
+  .mural svg.fio{display:none}
+  .mural .papel{min-height:0}
+  .mural .papel:nth-of-type(n){margin-top:0}
+  .fala img{position:relative;right:auto;width:100%;height:auto;max-width:none;max-height:640px;object-position:50% 40%;margin:0 0 -40px;-webkit-mask:linear-gradient(#000 74%,transparent 99%);mask:linear-gradient(#000 74%,transparent 99%)}
+  .fala .in{padding-block:0 72px}.fala .t{width:100%}
+  .pastas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  form,.pastas{grid-template-columns:minmax(0,1fr)}
+  .pasta{padding:12px}
+  .btn{width:100%}
+  .eyebrow{font-size:14px;letter-spacing:.14em}
+}
+@media(min-width:641px) and (max-width:900px){.mur{height:clamp(64px,calc(100svh - 400px),52svh)}}
+@media(max-width:640px) and (max-height:625px){.topo .eyebrow{display:none}input{height:42px}form .btn{min-height:46px}form{gap:7px}.mur{height:clamp(56px,calc(100svh - 385px),52svh)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="in">
+  <div class="tit">
+    <p class="eyebrow">A raiz do sintoma</p>
+    <h1><span class="l1">O Caminho</span> <span class="l2">da Cura</span></h1>
+    <p class="per">O que existe por trás do adoecimento humano? Um encontro com Bruno&nbsp;Simplício.</p>
+  </div>
+  <div class="mur"><img src="img/mural.jpg" width="2006" height="1560" alt="Mural de investigação iluminado por uma luminária: doença, sintoma, inconsciente, trauma, família e cura ligados por fio vermelho"></div>
+  <div class="insc" id="inscricao">
+    <div class="ficha" id="ficha">
+      <h2 id="fTit">Inscreva-se para o encontro</h2>
+      <p class="quando" id="quando">A data será avisada a quem se inscrever.</p>
+      <form id="lead" novalidate>
+        <div class="f w"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Nome" maxlength="80" required aria-describedby="e1"><div class="err" id="e1">Escreva seu nome.</div></div>
+        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="E-mail" maxlength="120" required aria-describedby="e2"><div class="err" id="e2">Confira o e-mail.</div></div>
+        <div class="f"><label for="whats">WhatsApp com DDD</label><input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp com DDD" required aria-describedby="e3"><div class="err" id="e3">Confira o número com DDD.</div></div>
+        <button class="btn" type="submit" id="go">Quero participar</button>
+        <div class="err" id="eEnvio" role="alert" style="grid-column:1/-1">Não consegui enviar. Verifique sua internet e tente de novo.</div>
+        <p class="fim">Ao se inscrever, você aceita receber avisos por e‑mail e WhatsApp. Pode sair quando quiser. <a id="priv" hidden>Política de Privacidade</a></p>
+      </form>
+      <div class="ok" id="ok" role="status" tabindex="-1">
+        <p id="okTxt"></p>
+        <a class="btn" id="grupo" hidden>Entrar no grupo do WhatsApp</a>
+        <p class="previa" id="previa" hidden>Página em modo de prévia: esta inscrição não foi enviada para lugar nenhum. Falta preencher o WEBHOOK_URL.</p>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="wall sec"><div class="in">
+  <p class="eyebrow">As perguntas do caso</p>
+  <div class="mural">
+    <svg class="fio" id="fio" aria-hidden="true"><path/></svg>
+    <article class="papel"><i class="tacha"></i><h2>Por que <span class="risco">adoecemos</span>?</h2></article>
+    <article class="papel"><i class="tacha"></i><h2>Por que nossos <span class="risco">filhos</span> adoecem?</h2></article>
+    <article class="papel"><i class="tacha"></i><h2>Que <span class="risco">utilidade inconsciente</span> uma doença pode adquirir dentro de uma família?</h2></article>
+  </div>
+  <p class="ate">E até quando vamos continuar colocando nas costas de Deus aquilo que a nossa própria ignorância ainda não conseguiu explicar?</p>
+</div></section>
+
+<section class="fala">
+  <img src="img/familia.jpg" width="1400" height="1145" alt="Detalhe do mural: foto de uma família com a criança circulada em vermelho" loading="lazy">
+  <div class="in"><div class="t">
+    <p class="eyebrow">Bruno Simplício</p>
+    <blockquote>O ser humano tem a arrogância de decretar o futuro de uma criança e a covardia de atribuir essa sentença à vontade de Deus.</blockquote>
+    <p>Depois de muito relutar, decidi tornar pública uma investigação que venho desenvolvendo e colocando à prova há bastante tempo.</p>
+  </div></div>
+</section>
+
+<section class="wall sec"><div class="in">
+  <p class="eyebrow">O que vamos abrir neste encontro</p>
+  <h2 class="tt">Alguns dos territórios mais <em>controversos</em> do comportamento humano</h2>
+  <div class="pastas">
+    <article class="pasta"><span class="aba">Arquivo 01</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>A raiz do adoecimento</h3><p>A relação entre corpo, mente e inconsciente.</p></div></article>
+    <article class="pasta"><span class="aba">Arquivo 02</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>A utilidade inconsciente das doenças</h3><p>As funções que o sofrimento pode assumir dentro de uma relação.</p></div></article>
+    <article class="pasta"><span class="aba">Arquivo 03</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>O adoecimento dos filhos</h3><p>E as dinâmicas emocionais dos pais.</p></div></article>
+    <article class="pasta"><span class="aba">Arquivo 04</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>O autismo</h3><p>As possibilidades de desenvolvimento e as mudanças nas necessidades de suporte.</p></div></article>
+    <article class="pasta"><span class="aba">Arquivo 05</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>Os conflitos ocultos da família</h3><p>O que permanece escondido enquanto toda a atenção está direcionada ao sintoma.</p><span class="carimbo">Oculto</span></div></article>
+    <article class="pasta"><span class="aba">Arquivo 06</span><div class="folha"><svg class="clip" viewBox="0 0 20 52" aria-hidden="true"><path d="M5 14v26a5 5 0 0 0 10 0V9a4 4 0 0 0-8 0v28"/></svg><h3>A vontade de Deus</h3><p>A conveniência de atribuir a ela aquilo que o homem ainda não compreende.</p></div></article>
+  </div>
+  <p class="aviso">Este encontro tem caráter educacional. Não promete cura, não substitui diagnóstico, acompanhamento ou tratamento médico, e ninguém deve interromper um tratamento por causa dele.</p>
+</div></section>
+
+<section class="wall sec caso"><div class="in"><div class="papel">
+  <i class="tacha"></i><i class="tacha"></i>
+  <p class="p1">Uma das perguntas mais desconfortáveis de toda essa investigação:</p>
+  <h2>O que entraria em <span class="risco">colapso</span> dentro de determinadas famílias se o problema que hoje as mantém unidas deixasse de existir?</h2>
+  <span class="carimbo">Caso em aberto</span>
+</div></div></section>
+
+<section class="fecho"><div class="in">
+  <p>Prepare-se para questionar aquilo que você aprendeu a considerar definitivo, inevitável e irreversível.</p>
+  <p>E, antes de me dizer que foi Deus quem quis assim, responda:</p>
+  <h2>Em que momento Deus sentou com você e te explicou até onde seu filho poderia se desenvolver?</h2>
+  <a class="btn" href="#inscricao">Quero participar</a>
+</div></section>
+</main>
+
+<script>
+{
+// fio vermelho que liga as tachas do mural
+const svg = document.getElementById('fio'), pins = [...document.querySelectorAll('.mural .tacha')];
+const draw = () => {
+  const o = svg.getBoundingClientRect(), p = pins.map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2 - o.x, r.y + r.height / 2 - o.y]; });
+  svg.firstElementChild.setAttribute('d', p.map(([x, y], i) => i ? `Q${(p[i-1][0] + x) / 2} ${Math.max(p[i-1][1], y) + 22} ${x} ${y}` : `M${x} ${y}`).join(''));
+};
+const ro = new ResizeObserver(draw); ro.observe(svg.parentElement);
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), form = $('lead');
+if (CONFIG.DATA_EVENTO) $('quando').textContent = CONFIG.DATA_EVENTO;
+if (CONFIG.LINK_PRIVACIDADE) { $('priv').href = CONFIG.LINK_PRIVACIDADE; $('priv').hidden = false; }
+
+const digits = () => { let d = $('whats').value.replace(/\D/g, ''); return d.length > 11 && d.startsWith('55') ? d.slice(2) : d; };
+$('whats').addEventListener('input', e => {
+  if (e.inputType && e.inputType.startsWith('delete')) return;
+  const d = digits().slice(0, 11), m = d.length > 10 ? 7 : 6;
+  $('whats').value = d.length < 3 ? d : `(${d.slice(0,2)}) ${d.slice(2,m)}${d.length > m ? '-' + d.slice(m) : ''}`;
+});
+
+const rules = {
+  nome: () => $('nome').value.trim().length > 1,
+  email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()),
+  whats: () => /^[1-9]\d(9\d{8}|[2-5]\d{7})$/.test(digits()),
+};
+const check = id => { const good = rules[id](); $(id).setAttribute('aria-invalid', String(!good)); return good; };
+for (const id in rules) {
+  $(id).addEventListener('blur', () => { if ($(id).value) check(id); });
+  $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id); });
+}
+
+let sending = false;
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  const nome = $('nome').value.trim().replace(/\s+/g, ' ');
+  // grava na tabela aulao_gratuito_leads (pagina = ORIGEM); o event_id evita duplicar
+  const qs = new URLSearchParams(location.search), utm = {};
+  for (const [k, v] of qs) if (/^(utm_\w+|fbclid|gclid)$/.test(k)) utm[k] = v;
+  const lead = { event_id: crypto.randomUUID(), page_id: CONFIG.ORIGEM, event_name: 'lead_submit', test_mode: qs.get('rx_test') === '1', nome, email: $('email').value.trim(), whats: '55' + digits(), origem: CONFIG.ORIGEM, page_url: location.origin + location.pathname, attribution: utm, occurred_at: new Date().toISOString() };
+  sending = true; $('eEnvio').classList.remove('on'); $('go').textContent = 'Enviando…';
+  if (CONFIG.WEBHOOK_URL) {
+    try { const res = await fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(lead) }); if (!res.ok) throw new Error(res.status); }
+    catch (_) { sending = false; $('go').textContent = 'Quero participar'; $('eEnvio').classList.add('on'); return; }
+  } else $('previa').hidden = false;
+  $('fTit').textContent = `Inscrição recebida, ${nome.split(' ')[0]}`;
+  $('okTxt').textContent = CONFIG.LINK_GRUPO ? 'Falta um passo: entre no grupo. É por lá que saem os avisos e o acesso ao encontro.' : 'Os avisos e o acesso ao encontro vão chegar pelo seu WhatsApp e e-mail.';
+  if (CONFIG.LINK_GRUPO) { $('grupo').href = CONFIG.LINK_GRUPO; $('grupo').hidden = false; }
+  $('ficha').classList.add('feito'); $('ok').focus({ preventScroll: true }); form.reset();
+});
+}
+</script>
+</body>
+</html>
