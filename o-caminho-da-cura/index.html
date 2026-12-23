@@ -314,12 +314,12 @@ form.addEventListener('submit', async e => {
   if (CONFIG.WEBHOOK_URL) {
     try { const res = await fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(lead) }); if (!res.ok) throw new Error(res.status); }
     catch (_) { sending = false; $('go').textContent = 'Quero participar'; $('eEnvio').classList.add('on'); return; }
-    (window.dataLayer = window.dataLayer || []).push({ event: 'lead_caminho_da_cura', page_id: 'o-caminho-da-cura' });
+    (window.dataLayer = window.dataLayer || []).push({ event: 'lead_aula_gratuita', page_id: 'o-caminho-da-cura' });
   } else $('previa').hidden = false;
   $('fTit').textContent = `Inscrição recebida, ${nome.split(' ')[0]}`;
   $('okTxt').textContent = CONFIG.LINK_GRUPO ? 'Falta um passo: entre no grupo. É por lá que saem os avisos e o acesso ao encontro.' : 'Os avisos e o acesso ao encontro vão chegar pelo seu WhatsApp e e-mail.';
   if (CONFIG.LINK_GRUPO) { $('grupo').href = CONFIG.LINK_GRUPO; $('grupo').hidden = false; }
-  $('ficha').classList.add('feito'); $('ok').focus({ preventScroll: true }); form.reset();
+  $('ficha').classList.add('feito'); $('ok').focus({ preventScroll: true });
 });
 }
 </script>
