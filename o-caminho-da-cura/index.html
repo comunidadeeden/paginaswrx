@@ -94,6 +94,11 @@ input[aria-invalid=true]{border-color:#f08a70}
 input:-webkit-autofill{-webkit-text-fill-color:var(--cream);box-shadow:inset 0 0 0 60px #050c10;caret-color:var(--cream)}
 .err{display:none;color:#f59c84;font-size:15px;margin-top:4px}
 [aria-invalid=true]~.err,.err.on{display:block}
+.tel{display:flex;gap:8px}.tel input{flex:1;min-width:0}
+.ddi{position:relative;flex:0 0 78px;height:clamp(42px,5.8svh,50px);display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(239,226,196,.28);border-radius:6px;background:#050c10;color:var(--cream);font:500 17px/1 var(--sans)}
+.ddi::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ddi select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:17px;color:#111;background:#fff}
+.ddi:focus-within{outline:2px solid var(--brass);border-color:transparent}
 .fim{font-size:13px;line-height:1.4;color:var(--dim)}
 .ok{display:none;margin-top:12px;outline:0}.ok .btn{margin-top:18px;width:100%}
 .feito form,.feito .quando{display:none}.feito .ok{display:block}
@@ -198,9 +203,9 @@ a{color:inherit}
       <h2 id="fTit">Inscreva-se para o encontro</h2>
       <p class="quando" id="quando">A data será avisada a quem se inscrever.</p>
       <form id="lead" novalidate>
-        <div class="f w"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Nome" maxlength="80" required aria-describedby="e1"><div class="err" id="e1">Escreva seu nome.</div></div>
+        <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Nome" maxlength="80" required aria-describedby="e1"><div class="err" id="e1">Escreva seu nome.</div></div>
         <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="E-mail" maxlength="120" required aria-describedby="e2"><div class="err" id="e2">Confira o e-mail.</div></div>
-        <div class="f"><label for="whats">WhatsApp com DDD</label><input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp com DDD" required aria-describedby="e3"><div class="err" id="e3">Confira o número com DDD.</div></div>
+        <div class="f w"><label for="whats" id="lWhats">WhatsApp com DDD</label><input type="hidden" name="phone" id="foneGtm"><div class="tel"><div class="ddi"><span id="ddiTxt" aria-hidden="true">+55</span><select id="ddi" aria-label="País do número (DDI)" autocomplete="off"><option value="BR">Brasil (+55)</option></select></div><input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp com DDD" required aria-describedby="e3"></div><div class="err" id="e3">Confira o número com DDD.</div></div>
         <button class="btn" type="submit" id="go">Quero participar</button>
         <div class="err" id="eEnvio" role="alert" style="grid-column:1/-1">Não consegui enviar. Verifique sua internet e tente de novo.</div>
         <p class="fim">Ao se inscrever, você aceita receber avisos por e‑mail e WhatsApp. Pode sair quando quiser. <a id="priv" hidden>Política de Privacidade</a></p>
@@ -281,19 +286,76 @@ const $ = id => document.getElementById(id), form = $('lead');
 if (CONFIG.DATA_EVENTO) $('quando').textContent = CONFIG.DATA_EVENTO;
 if (CONFIG.LINK_PRIVACIDADE) { $('priv').href = CONFIG.LINK_PRIVACIDADE; $('priv').hidden = false; }
 
-const digits = () => { let d = $('whats').value.replace(/\D/g, ''); return d.length > 11 && d.startsWith('55') ? d.slice(2) : d; };
-$('whats').addEventListener('input', e => {
-  if (e.inputType && e.inputType.startsWith('delete')) return;
-  const d = digits().slice(0, 11), m = d.length > 10 ? 7 : 6;
+// WhatsApp com DDI: o Brasil vem escolhido; colar ou digitar +351..., 00351... troca o país sozinho
+const DDI = {};
+('BR55 PT351 US1 AO244 AR54 AU61 BE32 BO591 CA1 CV238 CH41 CL56 CO57 DE49 ES34 FR33 GB44 IE353 IT39 JP81 LU352 MX52 MZ258 NL31 PY595 PE51 UY598 ' +
+ 'AF93 ZA27 AL355 AD376 SA966 DZ213 AM374 AW297 AT43 AZ994 BS1 BH973 BD880 BB1 BZ501 BJ229 BY375 BA387 BW267 BG359 BF226 BI257 KH855 CM237 QA974 RU7 KZ7 TD235 CN86 CY357 CG242 CD243 KR82 CR506 CI225 HR385 CU53 CW599 DK45 DO1 EG20 SV503 AE971 EC593 SK421 SI386 EE372 ET251 PH63 FI358 GA241 GM220 GH233 GE995 GR30 GP590 GT502 GF594 GN224 GW245 GQ240 GY592 HT509 HN504 HK852 HU36 YE967 IN91 ID62 IQ964 IR98 IS354 IL972 JM1 JO962 KW965 LV371 LB961 LR231 LY218 LI423 LT370 MO853 MK389 MG261 MY60 MW265 MV960 ML223 MT356 MA212 MQ596 MU230 MR222 MD373 MC377 MN976 ME382 NA264 NP977 NI505 NE227 NG234 NO47 NZ64 OM968 PA507 PK92 PS970 PL48 PR1 KE254 KG996 CZ420 RE262 RO40 RW250 SM378 ST239 SN221 SL232 RS381 SG65 SY963 SO252 LK94 SE46 SR597 TH66 TW886 TJ992 TZ255 TL670 TG228 TT1 TN216 TM993 TR90 UA380 UG256 UZ998 VE58 VN84 ZM260 ZW263')
+  .split(' ').forEach(x => { DDI[x.slice(0, 2)] = x.slice(2); });
+// quantos dígitos o número tem sem o DDI, nos países mais comuns; nos demais vale o tamanho total
+const TAM = { PT: [9, 9], US: [10, 10], CA: [10, 10], AO: [9, 9], MZ: [9, 9], ES: [9, 9], FR: [9, 9], CH: [9, 9], GB: [10, 10], IE: [9, 9], IT: [9, 10], DE: [10, 11], JP: [10, 10], PY: [9, 9], UY: [8, 8], CL: [9, 9], PE: [9, 9], CO: [10, 10], BO: [8, 8], AR: [10, 11], MX: [10, 11] };
+{
+  let nomes; try { nomes = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch (_) {}
+  const lista = Object.keys(DDI).map(c => [c, (nomes && nomes.of(c)) || c]);
+  const fixos = ['BR', 'PT', 'US'];
+  const ordem = [...fixos.map(c => lista.find(x => x[0] === c)), ...lista.filter(x => !fixos.includes(x[0])).sort((a, b) => a[1].localeCompare(b[1], 'pt'))];
+  $('ddi').replaceChildren(...ordem.map(([c, n]) => new Option(`${n} (+${DDI[c]})`, c)));
+  $('ddi').value = 'BR';
+}
+const pais = () => $('ddi').value;
+const DDD = /^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])/;
+const internacional = v => { const m = v.trim().match(/^(?:\+|\(\+|00)(.*)$/); return m ? m[1].replace(/\D/g, '') : null; };
+// número sem o DDI
+const digits = () => {
+  let d = $('whats').value.replace(/\D/g, ''); const c = pais(), ddi = DDI[c];
+  if (c === 'BR') {
+    d = d.replace(/^0+/, '');
+    if (d.length > 11 && d.startsWith('55')) d = d.slice(2).replace(/^0+/, '');
+    return d;
+  }
+  if (TAM[c] && d.length > TAM[c][1] && d.startsWith(ddi)) d = d.slice(ddi.length);
+  return ['IT', 'SM', 'CI', 'CG'].includes(c) ? d : d.replace(/^0+/, '');
+};
+// celular do Brasil digitado sem o 9 ganha o 9
+const numero = () => { const d = digits(); return DDI[pais()] + (pais() === 'BR' && /^\d\d[6-9]\d{7}$/.test(d) ? d.slice(0, 2) + '9' + d.slice(2) : d); };
+const telOk = () => {
+  const c = pais(), d = digits();
+  if (internacional($('whats').value) !== null) return false;
+  if (c === 'BR') return DDD.test(d) && /^\d\d(9\d{8}|[2-9]\d{7})$/.test(d);
+  if (TAM[c] && (d.length < TAM[c][0] || d.length > TAM[c][1])) return false;
+  return d.length > 5 && /^\d{10,13}$/.test(DDI[c] + d) && !/^(\d)\1+$/.test(d);
+};
+const trocaPais = () => {
+  const br = pais() === 'BR';
+  $('ddiTxt').textContent = '+' + DDI[pais()];
+  $('lWhats').textContent = br ? 'WhatsApp com DDD' : 'WhatsApp';
+  $('e3').textContent = br ? 'Confira o número com DDD. Se for de outro país, troque o +55.' : 'Confira o número e o país escolhido.';
+};
+// o Tag Manager lê o campo "phone": número completo; os curtos ficam de fora porque ele somaria 55 na frente
+const paraGtm = () => { const n = telOk() ? numero() : ''; $('foneGtm').value = n.length > 11 ? n : ''; };
+const arruma = () => {
+  const v = $('whats').value, i = internacional(v);
+  if (i !== null) {
+    const c = Object.keys(DDI).find(k => i.startsWith(DDI[k]));
+    if (!c) return;
+    if (DDI[c] !== DDI[pais()]) $('ddi').value = c;
+    $('whats').value = i.slice(DDI[c].length); trocaPais();
+  }
+  if (pais() !== 'BR' || v === '0') return;
+  const d = digits(), m = d.length > 10 ? 7 : 6;
+  if (d.length > 11) { $('whats').value = d; return; }
   $('whats').value = d.length < 3 ? d : `(${d.slice(0,2)}) ${d.slice(2,m)}${d.length > m ? '-' + d.slice(m) : ''}`;
-});
+};
+$('whats').addEventListener('input', e => { if (!(e.inputType && e.inputType.startsWith('delete'))) arruma(); paraGtm(); });
+$('whats').addEventListener('change', () => { arruma(); paraGtm(); });
+$('ddi').addEventListener('change', () => { trocaPais(); arruma(); paraGtm(); if ($('whats').value) check('whats'); });
+trocaPais();
 
 const rules = {
   nome: () => $('nome').value.trim().length > 1,
   email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()),
-  whats: () => /^[1-9]\d(9\d{8}|[2-5]\d{7})$/.test(digits()),
+  whats: () => telOk(),
 };
-const check = id => { const good = rules[id](); $(id).setAttribute('aria-invalid', String(!good)); return good; };
+const check = id => { const good = rules[id](); $(id).setAttribute('aria-invalid', String(!good)); if (id === 'whats') $('e3').classList.toggle('on', !good); return good; };
 for (const id in rules) {
   $(id).addEventListener('blur', () => { if ($(id).value) check(id); });
   $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id); });
@@ -303,13 +365,14 @@ let sending = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (sending) return;
+  arruma(); paraGtm();
   const bad = Object.keys(rules).filter(id => !check(id));
   if (bad.length) { $(bad[0]).focus(); return; }
   const nome = $('nome').value.trim().replace(/\s+/g, ' ');
   // grava na tabela aulao_gratuito_leads (pagina = ORIGEM); o event_id evita duplicar
   const qs = new URLSearchParams(location.search), utm = {};
   for (const [k, v] of qs) if (/^(utm_\w+|fbclid|gclid)$/.test(k)) utm[k] = v;
-  const lead = { event_id: crypto.randomUUID(), page_id: CONFIG.ORIGEM, event_name: 'lead_submit', test_mode: qs.get('rx_test') === '1', nome, email: $('email').value.trim(), whats: '55' + digits(), origem: CONFIG.ORIGEM, page_url: location.origin + location.pathname, attribution: utm, occurred_at: new Date().toISOString() };
+  const lead = { event_id: crypto.randomUUID(), page_id: CONFIG.ORIGEM, event_name: 'lead_submit', test_mode: qs.get('rx_test') === '1', nome, email: $('email').value.trim(), whats: numero(), origem: CONFIG.ORIGEM, page_url: location.origin + location.pathname, attribution: utm, occurred_at: new Date().toISOString() };
   sending = true; $('eEnvio').classList.remove('on'); $('go').textContent = 'Enviando…';
   if (CONFIG.WEBHOOK_URL) {
     try { const res = await fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(lead) }); if (!res.ok) throw new Error(res.status); }
