@@ -12,7 +12,7 @@ Cópia das páginas publicadas, baixadas em 19/11/2026.
 | `pagina03/` | https://eventoraioxhumano.com/pagina03/ |
 | `paginabio/` | https://quiz.brunosimplicio.com.br/paginabio/ |
 | `bio/` | https://quiz.brunosimplicio.com.br/bio/ |
-| `capt-aulao01/` | Captação da aula gratuita (feita no Claude); leads vão para a tabela aulao_gratuito_leads (função aulao-lead-collect) |
+| `capt-aulao01/` | Captação da aula gratuita (feita no Claude); cada evento tem a sua tabela (04/01 = aula_gratuita_0401_leads; 14/12 ficou em aulao_gratuito_leads). Mudou o evento: criar tabela em supabase/eventos.sql, incluir em TABELAS na função aulao-lead-collect e trocar `origem` na página |
 | `oficial/` | Canais oficiais: consulta se um WhatsApp é da equipe (anti-golpe). Para mudar números, edite a lista NUMEROS no fim do arquivo |
 | `sorteio/` | Sorteio de Natal do Workshop (roleta). Leads vão para a tabela aulao_gratuito_leads com pagina = sorteio. Link do grupo e data ficam no CONFIG, no topo do arquivo |
 | `o-caminho-da-cura/` | Captura do encontro O Caminho da Cura. Leads vão para aulao_gratuito_leads com pagina = o-caminho-da-cura. Data e link do grupo ficam no CONFIG, no topo do arquivo |

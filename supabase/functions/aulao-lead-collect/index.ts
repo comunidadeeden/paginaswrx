@@ -1,4 +1,4 @@
-// Aulão gratuito: recebe as inscrições da página de captação e grava em aulao_gratuito_leads.
+// Recebe as inscrições das páginas de captação. Cada evento grava na sua própria tabela (ver TABELAS).
 // Publicar com "Verify JWT" DESLIGADO: a página chama sem login.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -8,6 +8,13 @@ const ALLOWED_ORIGINS = (Deno.env.get("AULAO_ALLOWED_ORIGINS") ??
 const PREVIEW_ORIGIN = /^https:\/\/paginaswrx(-[a-z0-9-]+)?\.vercel\.app$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MAX_BODY = 16 * 1024;
+
+// Evento (campo "origem" enviado pela página) -> tabela exclusiva. Criar a tabela antes (supabase/eventos.sql).
+// Evento fora da lista cai na tabela geral, para nenhum lead se perder.
+const TABELA_GERAL = "aulao_gratuito_leads";
+const TABELAS = new Map<string, string>([
+  ["aula-gratuita-0401", "aula_gratuita_0401_leads"],
+]);
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -49,10 +56,11 @@ Deno.serve(async (req) => {
   if (!pagina) return json({ ok: false, code: "invalid_page" }, 400, cors);
 
   const a = p.attribution && typeof p.attribution === "object" && !Array.isArray(p.attribution) ? p.attribution : {};
-  const { error } = await db.from("aulao_gratuito_leads").upsert({
+  const aula = txt(p.origem, 64);
+  const { error } = await db.from(TABELAS.get(aula ?? "") ?? TABELA_GERAL).upsert({
     event_id: p.event_id,
     pagina,
-    aula: txt(p.origem, 64),
+    aula,
     nome: txt(p.nome, 80),
     email,
     whatsapp,
