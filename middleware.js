@@ -14,6 +14,7 @@ const SEMANA_MS = 7 * 24 * 60 * 60 * 1000;
 // Lançamentos que começaram antes da terça 00:00 (número: início real em UTC).
 const INICIO_ANTECIPADO = {
   26: Date.UTC(2026, 11, 21, 22, 55, 0), // segunda 21/12/2026 19:55 em Brasília (semana do Natal)
+  27: Date.UTC(2026, 11, 28, 23, 50, 0), // segunda 28/12/2026 20:50 em Brasília (volta ao normal)
 };
 
 export const config = {
