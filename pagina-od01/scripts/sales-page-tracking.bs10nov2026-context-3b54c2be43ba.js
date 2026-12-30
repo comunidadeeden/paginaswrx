@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const match = location.pathname.match(/^\/(pagina0[2-4])(?:\/|$)/i);
+  const match = location.pathname.match(/^\/(pagina0[2-4]|pagina-od01)(?:\/|$)/i);
   if (!match) return;
 
   const pageId = match[1].toLowerCase();
