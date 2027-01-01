@@ -551,7 +551,7 @@ function buildCheckoutUrl() {
   if (sck) url.searchParams.set("sck", sck); else url.searchParams.delete("sck");
 
   // Nome, e-mail e telefone só entram no link quando o destino é a tela de pagamento.
-  const isCheckout = /(^|\.)(lastlink\.com|kiwify\.com\.br|hotmart\.com|hub\.la)$/.test(url.hostname);
+  const isCheckout = /(^|\.)(lastlink\.com|kiwify\.com\.br|hotmart\.com|hub\.la|hubla\.com\.br)$/.test(url.hostname);
   const lead = isCheckout ? getCheckoutPrefill() : null;
   if (lead) {
     if (lead.name) url.searchParams.set("name", String(lead.name).trim());
@@ -560,7 +560,7 @@ function buildCheckoutUrl() {
     const phone = splitBrazilPhoneForCheckout(lead.phone);
     if (phone) {
       if (!/hotmart|hub\.la/.test(url.hostname)) {
-        url.searchParams.set("phone", (url.hostname === "pay.kiwify.com.br" ? "" : "+55") + phone.areaCode + phone.number);
+        url.searchParams.set("phone", (/^pay\.(kiwify|hubla)\.com\.br$/.test(url.hostname) ? "" : "+55") + phone.areaCode + phone.number);
       } else {
         url.searchParams.set("phoneac", phone.areaCode);
         url.searchParams.set("phonenumber", phone.number);

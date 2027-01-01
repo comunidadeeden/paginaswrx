@@ -14,16 +14,16 @@ window.RX_CONFIG = {
 /* ============ O QUE TROCAR EM CADA TURMA DE A ORIGEM DA DOR ============ */
 window.OD_CONFIG = {
   // Todos os botões levam direto para esta tela de pagamento.
-  // ATENÇÃO: este é o checkout que a pagina-od01 usa. Em 31/12/2026 ele ainda mostra "Evento Raio-X Humano".
-  destinoUrl: "https://pay.kiwify.com.br/k1fyHYO",
+  // Hubla, produto "Evento A Origem da Dor".
+  destinoUrl: "https://pay.hubla.com.br/VQo7TwAHD8AQhIpoxl7F",
   dataTexto: "Terça e quarta, às 20h, ao vivo",
   oferta: {
-    lote: "2º lote",
-    preco: "R$ 47",
-    parcelas: "ou 4x de R$ 12,79 no cartão",
-    proximoLote: "No próximo lote, o ingresso vai para R$ 67."
+    lote: "1º lote",
+    preco: "R$ 37",
+    parcelas: "ou 4x de R$ 10,07 no cartão",
+    proximoLote: "No próximo lote, o ingresso vai para R$ 47."
   },
-  precoAtual: 47, // número, só para a medição
+  precoAtual: 37, // número, só para a medição
   pastaVideos: "/pagina-od01/assets/", // depoimentos em vídeo que já estão no site
   // Vídeo do resultado (VTurb). Vazio: o botão aparece na hora.
   videoId: "",
